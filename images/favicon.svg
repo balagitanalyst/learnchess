@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LearnChess knight icon">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14213d" stroke="#e0a82e" stroke-width="3"/>
+  <path d="M20 42 C20 37, 26 34, 29 30 C30 28, 28 27, 25 28 L18 31 C15 31, 14 29, 15 26 C17 20, 22 15, 28 13 L33 8 L35 13 C43 18, 45 30, 42 42 Z" fill="#faf7f0"/>
+  <circle cx="25" cy="20" r="2" fill="#14213d"/>
+  <rect x="17" y="43" width="30" height="4" rx="1.5" fill="#e0a82e"/>
+  <rect x="14" y="48" width="36" height="6" rx="2.5" fill="#e0a82e"/>
+</svg>

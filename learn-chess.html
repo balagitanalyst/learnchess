@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Meet the six chess pieces and try their legal moves on interactive demonstration boards at LearnChess.">
+<title>Learn Chess | LearnChess</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <div class="wrap hin">
+    <a class="logo" href="index.html"><b aria-hidden="true">♞</b>LearnChess</a>
+    <button type="button" id="tg" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="learn-chess.html" class="on" aria-current="page">Learn Chess</a>
+      <a href="chess-rules.html">Chess Rules</a>
+      <a href="chess-puzzles.html">Chess Puzzles</a>
+      <a href="play-chess.html">Play Chess</a>
+      <a href="chess-roadmap.html">Chess Roadmap</a>
+      <a href="chess-academy.html">Chess Academy</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <div class="wrap sec">
+    <div class="eye">Learn Chess</div>
+    <h1>Meet the six chess pieces</h1>
+    <p class="lead">Choose a piece, then try it on the demonstration board. Only the board demo is built so far; full lessons and quizzes come in the next phase.</p>
+    <div class="grid g2" style="margin-top:1.5rem;align-items:start">
+      <div class="grid" id="pc">
+        <div class="card"><span class="sym" aria-hidden="true">♟︎</span> <h3 style="display:inline">Pawn</h3><p>Moves forward one square (two from its start) and captures diagonally.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="p" aria-label="Learn more: try Pawn on the board" aria-pressed="false">Learn More: try it on the board</button></div>
+        <div class="card"><span class="sym" aria-hidden="true">♜</span> <h3 style="display:inline">Rook</h3><p>Slides any number of squares in straight lines: up, down, left or right.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="r" aria-label="Learn more: try Rook on the board" aria-pressed="false">Learn More: try it on the board</button></div>
+        <div class="card"><span class="sym" aria-hidden="true">♞</span> <h3 style="display:inline">Knight</h3><p>Jumps in an L-shape and is the only piece that can jump over others.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="n" aria-label="Learn more: try Knight on the board" aria-pressed="true">Learn More: try it on the board</button></div>
+        <div class="card"><span class="sym" aria-hidden="true">♝</span> <h3 style="display:inline">Bishop</h3><p>Slides diagonally any number of squares and stays on one square colour.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="b" aria-label="Learn more: try Bishop on the board" aria-pressed="false">Learn More: try it on the board</button></div>
+        <div class="card"><span class="sym" aria-hidden="true">♛</span> <h3 style="display:inline">Queen</h3><p>Combines rook and bishop: the most powerful piece on the board.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="q" aria-label="Learn more: try Queen on the board" aria-pressed="false">Learn More: try it on the board</button></div>
+        <div class="card"><span class="sym" aria-hidden="true">♚</span> <h3 style="display:inline">King</h3><p>Moves one square in any direction. Protect it: checkmate ends the game.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="k" aria-label="Learn more: try King on the board" aria-pressed="false">Learn More: try it on the board</button></div>
+      </div>
+      <div class="demo-wrap">
+        <div class="card">
+          <h3 id="dt">Demo board: Knight (on d4 – tap it)</h3>
+          <div id="db"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>♞ LearnChess</b> – Learn. Practice. Play. Master.</p>
+    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p>
+    <p class="small" style="color:#9fb0d0">We do not collect personal data from children. © LearnChess</p>
+  </div>
+</footer>
+
+<script src="js/chess.min.js"></script>
+<script src="js/chess-board.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
