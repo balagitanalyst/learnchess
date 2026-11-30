@@ -1,34 +1,12 @@
-
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://learnchess-b09.pages.dev/</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/learn-chess.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/chess-rules.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/chess-puzzles.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/play-chess.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/chess-roadmap.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/chess-academy.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/about.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/privacy-policy.html</loc>
-  </url>
-  <url>
-    <loc>https://learnchess-b09.pages.dev/terms.html</loc>
-  </url>
+  <url><loc>https://learnchess-b09.pages.dev/</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/learn-chess.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/chess-rules.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/chess-puzzles.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/play-chess.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/chess-roadmap.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/chess-academy.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/about.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/privacy-policy.html</loc></url>
+  <url><loc>https://learnchess-b09.pages.dev/terms.html</loc></url>
 </urlset>
