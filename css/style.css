@@ -501,6 +501,169 @@ th {
   top: 76px;
 }
 
+/* Chess Puzzles */
+.puzzle-cards {
+  margin-top: 1.5rem;
+}
+
+.puzzle-card h2 {
+  font-size: 1.1rem;
+}
+
+.puzzle-card.is-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(224, 168, 46, .35), 0 4px 16px rgba(20, 33, 61, .08);
+}
+
+.puzzle-card-btn {
+  margin-top: .2rem;
+}
+
+.puzzle-layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .puzzle-layout {
+    grid-template-columns: minmax(0, 470px) 1fr;
+    gap: 2rem;
+  }
+}
+
+.puzzle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+
+.puzzle-meta .badge {
+  margin-bottom: 0;
+}
+
+.turn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .25rem .8rem;
+  margin-bottom: .9rem;
+}
+
+.turn-pill.is-solved {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(45, 106, 79, .12);
+}
+
+.board.is-locked .sq {
+  cursor: default;
+}
+
+.board.is-locked .sq:disabled {
+  opacity: 1;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.sq.l.mv {
+  background: #f5df96;
+}
+
+.sq.d.mv {
+  background: #cfa756;
+}
+
+.turn-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--navy);
+  display: inline-block;
+}
+
+.turn-dot.w {
+  background: #fff;
+}
+
+.turn-dot.b {
+  background: #14213d;
+}
+
+.puzzle-feedback {
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  margin: .9rem 0;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--navy);
+}
+
+.puzzle-feedback.is-ok {
+  border-color: var(--green);
+  background: rgba(45, 106, 79, .14);
+  color: var(--green);
+}
+
+.puzzle-feedback.is-err {
+  border-color: #c62828;
+  background: rgba(198, 40, 40, .12);
+  color: #b71c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .puzzle-feedback.is-err {
+    color: #ff9a9a;
+  }
+}
+
+:root[data-theme="dark"] .puzzle-feedback.is-err {
+  color: #ff9a9a;
+}
+
+.puzzle-feedback.is-info {
+  border-color: var(--gold);
+  background: var(--soft);
+  color: var(--softtext);
+}
+
+.puzzle-box {
+  border-left: 4px solid var(--gold);
+  background: var(--soft);
+  color: var(--softtext);
+  border-radius: 0 10px 10px 0;
+  padding: .75rem 1rem;
+  margin: .75rem 0;
+}
+
+.puzzle-box.is-solution {
+  border-left-color: var(--green);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+}
+
+.puzzle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.1rem;
+}
+
 /* Footer & Focus */
 .skip-link {
   display: block;

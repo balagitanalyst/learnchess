@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Verified chess puzzles in development at LearnChess across beginner, intermediate, advanced and checkmate categories.">
+<meta name="description" content="Practise beginner checkmate-in-one chess puzzles with real legal-move checking, hints and explanations at LearnChess.">
 <title>Chess Puzzles | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
@@ -30,15 +30,51 @@
 <main id="main-content" tabindex="-1">
   <div class="wrap sec">
     <div class="eye">Chess Puzzles</div>
-    <h1>Puzzles are in development</h1>
-    <p class="lead">We publish only puzzles whose solutions have been verified. None are shown yet, so you never see an incorrect solution.</p>
-    <div class="grid g3" style="margin-top:1.5rem">
-      <div class="card"><span class="badge">Coming soon</span><h3>Beginner</h3><p>Verified puzzle set in preparation.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Intermediate</h3><p>Verified puzzle set in preparation.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Advanced</h3><p>Verified puzzle set in preparation.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Checkmate in one</h3><p>Verified puzzle set in preparation.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Checkmate in two</h3><p>Verified puzzle set in preparation.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Tactical puzzles</h3><p>Verified puzzle set in preparation.</p></div>
+    <h1>Beginner Checkmate Puzzles</h1>
+    <p class="lead">Practise finding checkmate in one move. Select a puzzle, tap a piece to see its legal moves, and try to find the winning move.</p>
+
+    <div class="grid g3 puzzle-cards" id="puzzle-list">
+      <div class="card puzzle-card is-active" data-puzzle-index="0">
+        <span class="badge">Beginner</span>
+        <h2>Fool's Mate</h2>
+        <p>Black to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="0" aria-label="Load Puzzle 1: Fool's Mate" aria-pressed="true">Play Puzzle 1</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="1">
+        <span class="badge">Beginner</span>
+        <h2>Queen and King Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="1" aria-label="Load Puzzle 2: Queen and King Checkmate" aria-pressed="false">Play Puzzle 2</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="2">
+        <span class="badge">Beginner</span>
+        <h2>Queen Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="2" aria-label="Load Puzzle 3: Queen Checkmate" aria-pressed="false">Play Puzzle 3</button>
+      </div>
+    </div>
+
+    <div class="puzzle-layout" id="puzzle-panel">
+      <div class="bw" id="pb"></div>
+      <div class="card">
+        <div class="puzzle-meta">
+          <span class="small" id="puzzle-progress">Puzzle 1 of 3</span>
+          <span class="badge" id="puzzle-difficulty">Beginner</span>
+        </div>
+        <h2 id="puzzle-title">Fool's Mate</h2>
+        <p class="turn-pill" id="puzzle-side"><span class="turn-dot b" aria-hidden="true"></span><span>Black to move</span></p>
+        <p id="puzzle-instructions">Find checkmate in one move for Black. Select a piece, then choose its target square.</p>
+
+        <div class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite" hidden></div>
+        <div class="puzzle-box" id="puzzle-hint-box" hidden></div>
+        <div class="puzzle-box is-solution" id="puzzle-explanation" hidden></div>
+
+        <div class="puzzle-actions">
+          <button type="button" class="btn s" id="puzzle-hint" aria-expanded="false">Hint</button>
+          <button type="button" class="btn s" id="puzzle-retry">Retry</button>
+          <button type="button" class="btn" id="puzzle-next">Next Puzzle</button>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -51,6 +87,8 @@
   </div>
 </footer>
 
+<script src="js/chess.min.js"></script>
+<script src="js/puzzles.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
