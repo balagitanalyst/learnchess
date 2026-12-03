@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://learnchess-b09.pages.dev/sitemap.xml
-
+Sitemap: https://learnchess.co.in/sitemap.xml
