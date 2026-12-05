@@ -1,55 +1,587 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Explore the LearnChess roadmap from beginner to competitive chess milestones and FIDE title requirements.">
-<title>Chess Roadmap | LearnChess</title>
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Explore the LearnChess adventure roadmap. Follow seven learning milestones from beginner chess skills to advanced competitive play.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://learnchess.co.in/chess-roadmap">
+<title>Chess Learning Roadmap: Beginner to Grandmaster | LearnChess</title>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+
 <header>
   <div class="wrap hin">
-    <a class="logo" href="index.html"><b aria-hidden="true">♞</b>LearnChess</a>
+    <a class="logo" href="/"><b aria-hidden="true">♞</b>LearnChess</a>
     <button type="button" id="tg" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav id="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="learn-chess.html">Learn Chess</a>
-      <a href="chess-rules.html">Chess Rules</a>
-      <a href="chess-puzzles.html">Chess Puzzles</a>
-      <a href="play-chess.html">Play Chess</a>
-      <a href="chess-roadmap.html" class="on" aria-current="page">Chess Roadmap</a>
-      <a href="chess-academy.html">Chess Academy</a>
-      <a href="about.html">About Us</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/learn-chess">Learn Chess</a>
+      <a href="/chess-rules">Chess Rules</a>
+      <a href="/chess-puzzles">Chess Puzzles</a>
+      <a href="/play-chess">Play Chess</a>
+      <a href="/chess-roadmap" class="on" aria-current="page">Chess Roadmap</a>
+      <a href="/chess-academy">Chess Academy</a>
+      <a href="/about">About Us</a>
     </nav>
   </div>
 </header>
 
 <main id="main-content" tabindex="-1">
-  <div class="wrap sec mw" style="margin-inline:auto">
-    <div class="eye">Chess Roadmap</div>
-    <h1>From beginner towards competitive chess</h1>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 1</div><h3>Beginner</h3><p>0–800 Elo</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 2</div><h3>Advanced Beginner</h3><p>800–1400 Elo</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 3</div><h3>Club Player</h3><p>1400–2000 Elo</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 4</div><h3>Candidate Master</h3><p>2200 rating requirement</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 5</div><h3>FIDE Master</h3><p>2300 rating requirement</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 6</div><h3>International Master</h3><p>2400 rating requirement plus norms</p></div>
-    <div class="card step" style="margin-bottom:.8rem"><div class="eye">Milestone 7</div><h3>Grandmaster</h3><p>2500 rating requirement plus norms</p></div>
-    <p class="small"><b>Important:</b> these are approximate learning milestones. Official FIDE title regulations decide actual title eligibility. LearnChess does not promise that anyone will become a Grandmaster.</p>
+<div class="wrap sec roadmap-page">
+
+  <section class="roadmap-hero">
+    <div class="eye">Your chess adventure starts here</div>
+    <h1>From your first move to your chess dream</h1>
+    <p class="lead">
+      Every chess master started as a beginner. Follow this seven-stage
+      learning journey, develop your skills and celebrate every milestone
+      along the way.
+    </p>
+    <p class="small">
+      Choose a milestone to explore what you should learn, practise and
+      achieve at that stage. Your progress is saved in this browser.
+    </p>
+  </section>
+
+  <section class="roadmap-progress" aria-label="Your learning progress">
+    <div class="roadmap-progress-top">
+      <div>
+        <strong>Your adventure progress</strong>
+        <div class="small" id="progress-message" aria-live="polite">
+          Your chess journey is waiting to begin.
+        </div>
+      </div>
+      <strong id="progress-count">0 of 7 completed</strong>
+    </div>
+    <div
+      class="roadmap-progress-track"
+      id="progress-track"
+      role="progressbar"
+      aria-label="Completed chess milestones"
+      aria-valuemin="0"
+      aria-valuemax="7"
+      aria-valuenow="0"
+    >
+      <div class="roadmap-progress-fill" id="progress-fill"></div>
+    </div>
+  </section>
+
+  <div class="eye ctr">Choose your next destination</div>
+  <h2 class="ctr">The LearnChess Adventure Map</h2>
+  <p class="small ctr">
+    Complete each stage at your own pace. There is no race to the finish.
+  </p>
+
+  <section class="roadmap-map" aria-label="Seven chess learning milestones">
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="0"
+        aria-controls="stage-0" aria-expanded="false">
+        <span class="roadmap-node-number">01</span>
+        <span class="eye">Start your adventure</span>
+        <h2>Beginner</h2>
+        <p>Learn the board, pieces and rules of chess.</p>
+        <p><strong>0–800 Elo</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="1"
+        aria-controls="stage-1" aria-expanded="false">
+        <span class="roadmap-node-number">02</span>
+        <span class="eye">Discover tactics</span>
+        <h2>Advanced Beginner</h2>
+        <p>Spot threats, tactics and checkmate patterns.</p>
+        <p><strong>800–1400 Elo</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="2"
+        aria-controls="stage-2" aria-expanded="false">
+        <span class="roadmap-node-number">03</span>
+        <span class="eye">Build your strategy</span>
+        <h2>Club Player</h2>
+        <p>Improve calculation, planning and endgames.</p>
+        <p><strong>1400–2000 Elo</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="3"
+        aria-controls="stage-3" aria-expanded="false">
+        <span class="roadmap-node-number">04</span>
+        <span class="eye">First title milestone</span>
+        <h2>Candidate Master</h2>
+        <p>Prepare for stronger rated tournament chess.</p>
+        <p><strong>2200 FIDE rating guide</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="4"
+        aria-controls="stage-4" aria-expanded="false">
+        <span class="roadmap-node-number">05</span>
+        <span class="eye">Advanced competition</span>
+        <h2>FIDE Master</h2>
+        <p>Develop consistent high-level competitive skills.</p>
+        <p><strong>2300 FIDE rating guide</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node">
+      <button class="roadmap-node-card" type="button" data-stage="5"
+        aria-controls="stage-5" aria-expanded="false">
+        <span class="roadmap-node-number">06</span>
+        <span class="eye">International level</span>
+        <h2>International Master</h2>
+        <p>Prepare for demanding international competition.</p>
+        <p><strong>2400 + norm route guide</strong></p>
+        <span class="roadmap-status">Explore this stage →</span>
+      </button>
+    </div>
+
+    <div class="roadmap-node is-final">
+      <button class="roadmap-node-card" type="button" data-stage="6"
+        aria-controls="stage-6" aria-expanded="false">
+        <span class="roadmap-node-number">♛</span>
+        <span class="eye">The ultimate destination</span>
+        <h2>Grandmaster</h2>
+        <p>Reach the highest recognised FIDE over-the-board title.</p>
+        <p><strong>2500 + norm route guide</strong></p>
+        <span class="roadmap-status">Explore the final stage →</span>
+      </button>
+    </div>
+
+  </section>
+
+  <section class="roadmap-details" id="stage-0" hidden>
+    <div class="card">
+      <div class="eye">Milestone 1 · Build your foundation</div>
+      <h2>Beginner: Learn the language of chess</h2>
+      <p><strong>Approximate rating guide:</strong> 0–800 Elo</p>
+      <p>Your first goal is to understand how chess works and become comfortable playing a complete game.</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Recognise the board, files, ranks and square names.</li>
+        <li>Learn how all six types of chess pieces move and capture.</li>
+        <li>Understand check, checkmate and stalemate.</li>
+        <li>Learn castling, pawn promotion and en passant.</li>
+        <li>Understand centre control, piece development and king safety.</li>
+      </ul>
+
+      <h3>Practice missions</h3>
+      <ul>
+        <li>Set up a chessboard correctly without help.</li>
+        <li>Practise legal moves for every piece.</li>
+        <li>Solve simple capture and checkmate puzzles.</li>
+        <li>Play complete games and identify pieces left undefended.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> You can play a complete legal chess game and recognise checkmate.</p>
+      <p><a class="btn s" href="/chess-rules">Learn chess rules</a> <a class="btn s" href="/learn-chess">Start learning</a></p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-0">
+        <label for="complete-0">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-1" hidden>
+    <div class="card">
+      <div class="eye">Milestone 2 · Discover tactics</div>
+      <h2>Advanced Beginner: Stop giving away pieces</h2>
+      <p><strong>Approximate rating guide:</strong> 800–1400 Elo</p>
+      <p>Now you begin to recognise patterns, identify threats and look for opportunities instead of simply moving pieces.</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Recognise forks, pins, skewers and discovered attacks.</li>
+        <li>Identify hanging pieces and common tactical threats.</li>
+        <li>Learn basic checkmating patterns with a queen and rook.</li>
+        <li>Understand opening principles and simple development plans.</li>
+        <li>Study basic king-and-pawn endgames.</li>
+        <li>Check your opponent's threats before choosing a move.</li>
+      </ul>
+
+      <h3>Practice missions</h3>
+      <ul>
+        <li>Solve tactical puzzles regularly.</li>
+        <li>Review your games and find avoidable material losses.</li>
+        <li>Practise basic checkmates.</li>
+        <li>Play slower games that give you time to calculate.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> You can identify common tactics and explain the reason behind a good move.</p>
+      <p><a class="btn s" href="/chess-puzzles">Practise chess puzzles</a> <a class="btn s" href="/learn-chess">Learning resources</a></p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-1">
+        <label for="complete-1">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-2" hidden>
+    <div class="card">
+      <div class="eye">Milestone 3 · Build your strategy</div>
+      <h2>Club Player: Think beyond individual moves</h2>
+      <p><strong>Approximate rating guide:</strong> 1400–2000 Elo</p>
+      <p>At this stage, chess becomes more about evaluating positions, creating plans and calculating variations accurately.</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Calculate variations and compare candidate moves.</li>
+        <li>Understand pawn structures, weak squares and open files.</li>
+        <li>Improve piece activity and coordination.</li>
+        <li>Study opening plans and typical middlegame positions.</li>
+        <li>Develop rook, minor-piece and pawn endgame technique.</li>
+        <li>Recognise when to attack, defend or exchange pieces.</li>
+      </ul>
+
+      <h3>Practice missions</h3>
+      <ul>
+        <li>Analyse your games before checking engine suggestions.</li>
+        <li>Maintain a small opening repertoire you understand.</li>
+        <li>Study annotated master games.</li>
+        <li>Record recurring mistakes and work on them.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> You can create a plan, calculate meaningful variations and explain your strategic decisions.</p>
+      <p><a class="btn s" href="/chess-puzzles">Continue tactical training</a> <a class="btn s" href="/learn-chess">Learning resources</a></p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-2">
+        <label for="complete-2">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-3" hidden>
+    <div class="card">
+      <div class="eye">Milestone 4 · First FIDE title milestone</div>
+      <h2>Candidate Master (CM)</h2>
+      <p><strong>Common rating milestone:</strong> 2200 FIDE rating</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Build a reliable tournament opening repertoire.</li>
+        <li>Improve calculation, evaluation and time management.</li>
+        <li>Study complex middlegame plans and technical endgames.</li>
+        <li>Develop tournament preparation and post-game analysis.</li>
+        <li>Improve concentration and emotional discipline.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> Build the consistency and competitive experience required for strong rated tournament performance.</p>
+      <p class="small">The rating shown is an educational milestone, not a complete statement of title eligibility. FIDE also provides direct-title routes based on qualifying tournament results.</p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-3">
+        <label for="complete-3">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-4" hidden>
+    <div class="card">
+      <div class="eye">Milestone 5 · Advanced competition</div>
+      <h2>FIDE Master (FM)</h2>
+      <p><strong>Common rating milestone:</strong> 2300 FIDE rating</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Prepare openings with a deep understanding of resulting positions.</li>
+        <li>Calculate accurately in complicated tactical and positional positions.</li>
+        <li>Develop strong endgame technique and conversion skills.</li>
+        <li>Adapt to unfamiliar positions and opponent preparation.</li>
+        <li>Build a structured tournament schedule.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> Compete consistently at a high level and make informed decisions in unfamiliar positions.</p>
+      <p class="small">FIDE also provides direct-title routes based on specified tournament results.</p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-4">
+        <label for="complete-4">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-5" hidden>
+    <div class="card">
+      <div class="eye">Milestone 6 · International title level</div>
+      <h2>International Master (IM)</h2>
+      <p><strong>Norm-based title route rating milestone:</strong> 2400 FIDE rating, together with the required norms.</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Build extensive opening preparation.</li>
+        <li>Improve high-level calculation and positional judgement.</li>
+        <li>Prepare for strong international competition.</li>
+        <li>Study opponent tendencies and manage tournament energy.</li>
+        <li>Develop consistency across multiple serious tournaments.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> Compete in strong events and work towards the rating and norm requirements applicable to the IM title route.</p>
+      <p class="small">IM applications have detailed FIDE requirements. The rating milestone alone does not establish eligibility.</p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-5">
+        <label for="complete-5">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-details" id="stage-6" hidden>
+    <div class="card">
+      <div class="eye">Milestone 7 · The ultimate destination</div>
+      <h2>Grandmaster (GM)</h2>
+      <p><strong>Norm-based title route rating milestone:</strong> 2500 FIDE rating, together with the required norms.</p>
+
+      <h3>Skills to develop</h3>
+      <ul>
+        <li>Develop exceptional opening preparation and deep strategic understanding.</li>
+        <li>Calculate accurately in highly complex positions.</li>
+        <li>Demonstrate excellent endgame technique.</li>
+        <li>Prepare for elite-level opponents and international tournaments.</li>
+        <li>Maintain discipline and consistent performance across demanding competitions.</li>
+      </ul>
+
+      <p><strong>Stage checkpoint:</strong> Compete at international level and meet the applicable FIDE title requirements.</p>
+      <p class="small">The GM title has detailed rating, norm and tournament requirements. Certain direct-title results are also recognised by FIDE. Reaching a rating milestone alone does not guarantee the title.</p>
+
+      <div class="roadmap-complete-control">
+        <input type="checkbox" id="complete-6">
+        <label for="complete-6">I have completed this milestone</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-finish">
+    <div class="roadmap-finish-icon" aria-hidden="true">♛</div>
+    <div class="eye">Your next move matters</div>
+    <h2>Keep learning. Keep practising.</h2>
+    <p>Every strong player improves one decision at a time. Celebrate your progress and keep challenging yourself.</p>
+    <p><a class="btn" href="/chess-puzzles">Challenge yourself with puzzles</a></p>
+  </section>
+
+  <section class="card" style="margin-top:1.5rem">
+    <div class="eye">Build a practice routine</div>
+    <h2>A simple weekly chess improvement plan</h2>
+    <ul>
+      <li><strong>Daily:</strong> Spend 10–20 minutes solving chess puzzles.</li>
+      <li><strong>Several times a week:</strong> Study one chess concept or annotated game.</li>
+      <li><strong>Weekly:</strong> Play a slower game and review it afterwards.</li>
+      <li><strong>After each game:</strong> Identify one mistake and one lesson.</li>
+      <li><strong>Monthly:</strong> Review your progress and choose a weakness to improve.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:1rem">
+    <div class="eye">Official title information</div>
+    <h2>Check the current FIDE regulations</h2>
+    <p>FIDE title eligibility depends on the regulations in force and the player's tournament results. Consult the official sources for current requirements.</p>
+    <p><a href="https://qc.fide.com/regulations/" target="_blank" rel="noopener noreferrer">FIDE Qualification Commission – Regulations</a></p>
+    <p><a href="https://handbook.fide.com/" target="_blank" rel="noopener noreferrer">FIDE Handbook</a></p>
+  </section>
+
+  <p class="small" style="margin-top:1.2rem">
+    <strong>Important disclaimer:</strong> The rating ranges and learning stages on this page are educational guides, not official FIDE classifications or promises of achievement. FIDE titles are awarded under the applicable official regulations and procedures. LearnChess is an independent educational resource and does not guarantee that any learner will achieve a particular rating or title.
+  </p>
+
+  <section class="card" style="margin-top:1rem">
+    <h2>Continue your chess journey</h2>
+    <p>Start with the fundamentals, practise regularly and build your understanding one step at a time.</p>
+    <p>
+      <a href="/learn-chess">Learn Chess</a> ·
+      <a href="/chess-rules">Chess Rules</a> ·
+      <a href="/chess-puzzles">Chess Puzzles</a> ·
+      <a href="/play-chess">Play Chess</a>
+    </p>
+  </section>
+
+  <div style="text-align:center;margin-top:1.5rem">
+    <button class="btn s" type="button" id="reset-roadmap">
+      Reset my roadmap progress
+    </button>
+    <p class="small">Progress is stored only in this browser. It does not synchronise between devices.</p>
   </div>
+
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <p><b>♞ LearnChess</b> – Learn. Practice. Play. Master.</p>
-    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p>
-    <p class="small" style="color:#9fb0d0">We do not collect personal data from children. © LearnChess</p>
+    <p>
+      <a href="/chess-rules">Chess Rules</a>
+      <a href="/learn-chess">Learning resources</a>
+      <a href="/about">About &amp; Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms and Conditions</a>
+    </p>
+    <p class="small" style="color:#9fb0d0">
+      Children should ask a parent or guardian before contacting us.
+      © LearnChess
+    </p>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="/js/main.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const storageKey = "learnchess-roadmap-progress-v1";
+  const totalStages = 7;
+
+  const nodes = [...document.querySelectorAll(".roadmap-node")];
+  const stageButtons = [...document.querySelectorAll("[data-stage]")];
+  const panels = [...document.querySelectorAll(".roadmap-details")];
+  const progressFill = document.getElementById("progress-fill");
+  const progressCount = document.getElementById("progress-count");
+  const progressMessage = document.getElementById("progress-message");
+  const progressTrack = document.getElementById("progress-track");
+  const resetButton = document.getElementById("reset-roadmap");
+
+  let completed = Array(totalStages).fill(false);
+
+  function readProgress() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) return;
+
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length === totalStages) {
+        completed = parsed.map(value => value === true);
+      }
+    } catch (error) {
+      completed = Array(totalStages).fill(false);
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(completed));
+    } catch (error) {
+      progressMessage.textContent =
+        "Progress cannot be saved in this browser session.";
+    }
+  }
+
+  function updateProgress() {
+    const count = completed.filter(Boolean).length;
+    const percentage = (count / totalStages) * 100;
+
+    progressFill.style.width = percentage + "%";
+    progressCount.textContent = count + " of " + totalStages + " completed";
+    progressTrack.setAttribute("aria-valuenow", String(count));
+
+    if (count === 0) {
+      progressMessage.textContent = "Your chess journey is waiting to begin.";
+    } else if (count === totalStages) {
+      progressMessage.textContent = "All seven milestones marked complete. Congratulations!";
+    } else {
+      progressMessage.textContent =
+        "Great progress! Keep going towards your next milestone.";
+    }
+
+    nodes.forEach((node, index) => {
+      const button = node.querySelector(".roadmap-node-card");
+      const status = button.querySelector(".roadmap-status");
+
+      node.classList.toggle("is-complete", completed[index]);
+
+      status.textContent = completed[index]
+        ? "✓ Milestone completed"
+        : "Explore this stage →";
+    });
+
+    panels.forEach((panel, index) => {
+      const checkbox = panel.querySelector('input[type="checkbox"]');
+      checkbox.checked = completed[index];
+    });
+  }
+
+  function openStage(index) {
+    panels.forEach((panel, panelIndex) => {
+      const isOpen = panelIndex === index && panel.hidden;
+
+      panel.hidden = !isOpen;
+      stageButtons[panelIndex].setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+    });
+
+    const activePanel = panels[index];
+
+    if (!activePanel.hidden) {
+      activePanel.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start"
+      });
+    }
+  }
+
+  stageButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.stage);
+      openStage(index);
+    });
+  });
+
+  panels.forEach((panel, index) => {
+    const checkbox = panel.querySelector('input[type="checkbox"]');
+
+    checkbox.addEventListener("change", () => {
+      completed[index] = checkbox.checked;
+      saveProgress();
+      updateProgress();
+    });
+  });
+
+  resetButton.addEventListener("click", () => {
+    const confirmed = window.confirm(
+      "Reset all seven completed milestones? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    completed = Array(totalStages).fill(false);
+    saveProgress();
+
+    panels.forEach(panel => {
+      panel.hidden = true;
+    });
+
+    stageButtons.forEach(button => {
+      button.setAttribute("aria-expanded", "false");
+    });
+
+    updateProgress();
+  });
+
+  readProgress();
+  updateProgress();
+})();
+</script>
+
 </body>
 </html>

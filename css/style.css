@@ -716,3 +716,280 @@ footer a:hover {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* =========================================
+   LEARNCHESS ADVENTURE ROADMAP
+   Clean, aligned and responsive layout
+========================================= */
+
+.roadmap-page {
+  width: min(1200px, 100% - 2rem);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.roadmap-hero {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 2.5rem;
+}
+
+.roadmap-hero h1 {
+  margin-bottom: 1rem;
+}
+
+.roadmap-hero p {
+  color: var(--muted);
+}
+
+.roadmap-progress {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.3rem 1.5rem;
+  margin: 1.5rem 0 3rem;
+  box-shadow: 0 4px 16px rgba(20, 33, 61, .06);
+}
+
+.roadmap-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: .7rem;
+}
+
+.roadmap-progress-track {
+  height: 12px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.roadmap-progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  border-radius: inherit;
+  transition: width .35s ease;
+}
+
+/* Three evenly aligned cards per row */
+.roadmap-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.roadmap-node {
+  min-width: 0;
+  display: flex;
+}
+
+.roadmap-node:nth-child(n) {
+  grid-column: auto;
+  transform: none;
+}
+
+.roadmap-node.is-final {
+  grid-column: 2;
+}
+
+.roadmap-node-card {
+  width: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 6px 20px rgba(20, 33, 61, .07);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease,
+              border-color .2s ease;
+}
+
+.roadmap-node-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 26px rgba(20, 33, 61, .12);
+}
+
+.roadmap-node-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.roadmap-node-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--softtext);
+  font-weight: 800;
+  margin-bottom: .8rem;
+}
+
+.roadmap-node-card .eye {
+  margin-bottom: .5rem;
+}
+
+.roadmap-node-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: .6rem;
+}
+
+.roadmap-node-card p {
+  color: var(--muted);
+  margin-bottom: .6rem;
+}
+
+.roadmap-node-card .roadmap-status {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--green);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.roadmap-node.is-complete .roadmap-node-number {
+  background: var(--green);
+  color: #fff;
+}
+
+.roadmap-node.is-complete .roadmap-node-card {
+  border-color: var(--green);
+}
+
+.roadmap-node.is-final .roadmap-node-number {
+  background: var(--gold);
+  color: #14213d;
+}
+
+.roadmap-details {
+  margin: 1rem 0 2rem;
+  scroll-margin-top: 90px;
+}
+
+.roadmap-details[hidden] {
+  display: none;
+}
+
+.roadmap-details .card {
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.roadmap-complete-control {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1.2rem;
+  padding: .9rem;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.roadmap-complete-control input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.roadmap-complete-control label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.roadmap-finish {
+  text-align: center;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(20, 33, 61, .07);
+}
+
+.roadmap-finish-icon {
+  font-size: 3.5rem;
+  margin-bottom: .5rem;
+}
+
+/* Tablet: two cards per row */
+@media (max-width: 900px) {
+  .roadmap-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .roadmap-node.is-final {
+    grid-column: 1 / -1;
+    max-width: calc(50% - .5rem);
+    width: 100%;
+    justify-self: center;
+  }
+
+  .roadmap-node-card {
+    min-height: 250px;
+    padding: 1.1rem;
+  }
+}
+
+/* Mobile: one card per row */
+@media (max-width: 600px) {
+  .roadmap-page {
+    width: min(100% - 1.5rem, 560px);
+  }
+
+  .roadmap-hero {
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+
+  .roadmap-progress {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .roadmap-map {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: .5rem 0 1.5rem;
+  }
+
+  .roadmap-node,
+  .roadmap-node.is-final {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+  }
+
+  .roadmap-node-card {
+    min-height: 0;
+    padding: 1.2rem;
+  }
+
+  .roadmap-finish {
+    padding: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-node-card,
+  .roadmap-progress-fill {
+    transition: none;
+  }
+}
