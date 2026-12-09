@@ -3,10 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Meet the six chess pieces and try their legal moves on interactive demonstration boards at LearnChess.">
-<title>Learn Chess | LearnChess</title>
+<meta name="description" content="Learn all six chess pieces with interactive Free Practice boards and 48 guided Beginner, Intermediate and Advanced challenges at LearnChess.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://learnchess.co.in/learn-chess">
+<meta property="og:site_name" content="LearnChess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn Chess Pieces – 48 Interactive Challenges | LearnChess">
+<meta property="og:description" content="Learn all six chess pieces with interactive Free Practice boards and 48 guided Beginner, Intermediate and Advanced challenges at LearnChess.">
+<meta property="og:url" content="https://learnchess.co.in/learn-chess">
+<title>Learn Chess Pieces – 48 Interactive Challenges | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Learn Chess: Six Pieces and 48 Interactive Challenges",
+      "description": "Free browser-based chess piece movement lessons and 48 verified interactive challenges across Pawn, Rook, Knight, Bishop, Queen and King.",
+      "url": "https://learnchess.co.in/learn-chess",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "educationalLevel": "Beginner to Advanced"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://learnchess.co.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn Chess", "item": "https://learnchess.co.in/learn-chess" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -31,36 +61,83 @@
   <div class="wrap sec">
     <div class="eye">Learn Chess</div>
     <h1>Meet the six chess pieces</h1>
-    <p class="lead">Choose a piece, then try it on the demonstration board. Only the board demo is built so far; full lessons and quizzes come in the next phase.</p>
-    <div class="grid g2" style="margin-top:1.5rem;align-items:start">
-      <div class="grid" id="pc">
-        <div class="card"><span class="sym" aria-hidden="true">♟︎</span> <h3 style="display:inline">Pawn</h3><p>Moves forward one square (two from its start) and captures diagonally.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="p" aria-label="Learn more: try Pawn on the board" aria-pressed="false">Learn More: try it on the board</button></div>
-        <div class="card"><span class="sym" aria-hidden="true">♜</span> <h3 style="display:inline">Rook</h3><p>Slides any number of squares in straight lines: up, down, left or right.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="r" aria-label="Learn more: try Rook on the board" aria-pressed="false">Learn More: try it on the board</button></div>
-        <div class="card"><span class="sym" aria-hidden="true">♞</span> <h3 style="display:inline">Knight</h3><p>Jumps in an L-shape and is the only piece that can jump over others.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="n" aria-label="Learn more: try Knight on the board" aria-pressed="true">Learn More: try it on the board</button></div>
-        <div class="card"><span class="sym" aria-hidden="true">♝</span> <h3 style="display:inline">Bishop</h3><p>Slides diagonally any number of squares and stays on one square colour.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="b" aria-label="Learn more: try Bishop on the board" aria-pressed="false">Learn More: try it on the board</button></div>
-        <div class="card"><span class="sym" aria-hidden="true">♛</span> <h3 style="display:inline">Queen</h3><p>Combines rook and bishop: the most powerful piece on the board.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="q" aria-label="Learn more: try Queen on the board" aria-pressed="false">Learn More: try it on the board</button></div>
-        <div class="card"><span class="sym" aria-hidden="true">♚</span> <h3 style="display:inline">King</h3><p>Moves one square in any direction. Protect it: checkmate ends the game.</p><div class="bar"><i style="width:0"></i></div><p class="small">Full lesson: coming soon</p><button type="button" class="btn s" data-p="k" aria-label="Learn more: try King on the board" aria-pressed="false">Learn More: try it on the board</button></div>
-      </div>
-      <div class="demo-wrap">
+    <p class="lead">Choose any chess piece below to read how it moves, explore freely on the board, or solve guided challenges.</p>
+    <p class="small" id="overall-progress" aria-live="polite">Loading lesson progress…</p>
+
+    <div class="grid g2 lesson-layout">
+      <div class="grid" id="pc" aria-label="Chess piece selector"></div>
+
+      <div class="demo-wrap" id="lesson-panel">
         <div class="card">
-          <h3 id="dt">Demo board: Knight (on d4 – tap it)</h3>
+          <div class="lesson-top-bar">
+            <button type="button" class="btn s" id="back-to-pieces">← All pieces</button>
+            <span class="badge" id="challenge-difficulty" hidden>Beginner</span>
+          </div>
+
+          <h2 id="dt">Select a piece</h2>
+          <p id="lesson-intro"></p>
+          <div id="lesson-rules" class="lesson-info"></div>
+
+          <div class="lesson-modes" role="group" aria-label="Choose practice mode">
+            <button type="button" class="btn s active" id="free-mode" aria-pressed="true">Free Practice</button>
+            <button type="button" class="btn s" id="challenge-mode" aria-pressed="false">Challenge Mode</button>
+          </div>
+
+          <div class="lesson-difficulties" id="difficulty-bar" role="group" aria-label="Filter challenges by difficulty" hidden>
+            <button type="button" class="btn s active" data-difficulty="All" aria-pressed="true">All</button>
+            <button type="button" class="btn s" data-difficulty="Beginner" aria-pressed="false">Beginner</button>
+            <button type="button" class="btn s" data-difficulty="Intermediate" aria-pressed="false">Intermediate</button>
+            <button type="button" class="btn s" data-difficulty="Advanced" aria-pressed="false">Advanced</button>
+          </div>
+
+          <div id="lesson-instructions" class="lesson-info" aria-live="polite"></div>
+
           <div id="db"></div>
+
+          <div id="challenge-controls" hidden>
+            <div class="puzzle-feedback" id="challenge-feedback" role="status" aria-live="polite" hidden></div>
+            <div class="puzzle-box" id="challenge-hint-box" hidden></div>
+            <div class="puzzle-box is-solution" id="challenge-explanation" hidden></div>
+            <div class="puzzle-actions">
+              <button type="button" class="btn s" id="challenge-hint" aria-controls="challenge-hint-box" aria-expanded="false">Show Hint</button>
+              <button type="button" class="btn s" id="challenge-retry">Retry</button>
+              <button type="button" class="btn" id="next-challenge" hidden>Next Challenge</button>
+            </div>
+          </div>
+
+          <div id="lesson-progress" class="small" aria-live="polite"></div>
         </div>
       </div>
     </div>
+
+    <section class="card lesson-overview" aria-labelledby="lesson-overview-heading">
+      <h2 id="lesson-overview-heading">Six-Piece Interactive Curriculum Overview</h2>
+      <p>Every piece lesson above includes plain-English movement rules, an unrestricted Free Practice board and eight progressive challenges (Beginner, Intermediate and Advanced)—<strong>48 interactive challenges</strong> in total, checked locally with legal chess rules:</p>
+      <ul>
+        <li><strong>Pawn (8 challenges):</strong> Starting two-square advance, single push, diagonal captures, Pawn chain defence, blocked-Pawn captures, promotion checkmate and <em>en passant</em>.</li>
+        <li><strong>Rook (8 challenges):</strong> File and rank sliding, undefended captures, open files, 7th-rank invasion, sideways defence, back-rank checkmate and Rook skewers.</li>
+        <li><strong>Knight (8 challenges):</strong> L-shaped movement, leaping over Pawns, centralization, checks, Knight forks (including a Royal Fork) and smothered checkmate.</li>
+        <li><strong>Bishop (8 challenges):</strong> Diagonal movement on light and dark squares, long-range captures, pins, skewers and King-supported checkmate.</li>
+        <li><strong>Queen (8 challenges):</strong> Combining straight Rook lines and diagonal Bishop power, forks, back-rank threats and coordinated checkmates.</li>
+        <li><strong>King (8 challenges):</strong> Single-square steps, avoiding attacked squares and the enemy King, capturing attackers, castling, endgame opposition and defending Pawns under check.</li>
+      </ul>
+    </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <p><b>♞ LearnChess</b> – Learn. Practice. Play. Master.</p>
-    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p>
-    <p class="small" style="color:#9fb0d0">We do not collect personal data from children. © LearnChess</p>
+    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
+    <p class="small" style="color:#9fb0d0">We do not collect personal data from children; ask a parent or guardian before emailing us. © LearnChess</p>
   </div>
 </footer>
 
 <script src="js/chess.min.js"></script>
 <script src="js/chess-board.js"></script>
+<script src="js/progress-store.js"></script>
+<script src="js/challenge-engine.js"></script>
+<script src="data/lessons-data.js"></script>
 <script src="js/lessons.js"></script>
 <script src="js/main.js"></script>
 </body>

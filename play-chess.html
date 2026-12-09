@@ -3,10 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Future chess playing modes at LearnChess, including computer opponents and online play, plus local practice on our demo board.">
-<title>Play Chess | LearnChess</title>
+<meta name="description" content="Play a free local two-player chess game with legal move validation, castling, en passant, promotion, check, checkmate, undo and restart at LearnChess.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://learnchess.co.in/play-chess">
+<meta property="og:site_name" content="LearnChess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play Local Two-Player Chess | LearnChess">
+<meta property="og:description" content="Play a free local two-player chess game with legal move validation, castling, en passant, promotion, check, checkmate, undo and restart at LearnChess.">
+<meta property="og:url" content="https://learnchess.co.in/play-chess">
+<title>Play Local Two-Player Chess | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Local Two-Player Chess",
+      "description": "Play local face-to-face two-player chess in the browser with legal move checking, move history, undo and restart.",
+      "url": "https://learnchess.co.in/play-chess",
+      "isAccessibleForFree": true,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://learnchess.co.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Play Chess", "item": "https://learnchess.co.in/play-chess" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -30,15 +59,38 @@
 <main id="main-content" tabindex="-1">
   <div class="wrap sec">
     <div class="eye">Play Chess</div>
-    <h1>Playing is coming later</h1>
-    <p class="lead">These features are not available yet. Meanwhile, two players can take turns on the board on the home page.</p>
-    <div class="grid g3" style="margin-top:1.5rem">
-      <div class="card"><span class="badge">Coming soon</span><h3>Play against computer</h3><p>A chess engine is planned for a later phase.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Select difficulty</h3><p>Will be available with the computer opponent.</p></div>
-      <div class="card"><span class="badge">Coming soon</span><h3>Play another player</h3><p>Online multiplayer: coming soon.</p></div>
-    </div>
-    <div class="row">
-      <a class="btn" href="index.html">Try the demo board</a>
+    <h1>Local Two-Player Chess</h1>
+    <p class="lead">Play a complete game face-to-face on one screen. Select any piece to highlight its legal moves—all rules including castling, en passant, promotion, check, checkmate and stalemate are enforced automatically.</p>
+
+    <div class="play-layout">
+      <div class="bw" id="play-board"></div>
+
+      <section class="card" aria-label="Game status and moves">
+        <div class="play-status-row">
+          <p class="turn-pill" id="play-turn"><span class="turn-dot w" aria-hidden="true"></span><span>White to move</span></p>
+          <span class="badge" id="play-move-count">0 half-moves</span>
+        </div>
+
+        <div class="puzzle-feedback" id="play-move-notice" role="status" aria-live="polite" hidden></div>
+
+        <h2>Move History</h2>
+        <div class="play-moves-box" id="play-moves" aria-live="polite">
+          <p class="small">No moves played yet. Select a white piece (for example e2 to e4) to start the game.</p>
+        </div>
+
+        <div class="play-rules-note">
+          <h3>How to use this board</h3>
+          <ul>
+            <li><strong>Special moves:</strong> Move your King two squares towards a Rook to castle; capture diagonally onto the skipped square immediately to play <em>en passant</em>; pawns reaching the far rank automatically promote to a Queen.</li>
+            <li><strong>Undo &amp; Restart:</strong> Use <strong>Undo move</strong> below the board to take back a turn (including after checkmate or stalemate), or <strong>Reset board</strong> to begin a fresh game.</li>
+            <li><strong>Planned modes (not yet available):</strong> Computer opponent practice and online multiplayer are planned for a later phase and are not active on this page yet.</li>
+          </ul>
+          <div class="academy-links">
+            <a class="btn s" href="learn-chess.html">Piece Lessons</a>
+            <a class="btn s o" href="chess-puzzles.html">Practise Puzzles</a>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </main>
@@ -46,11 +98,14 @@
 <footer>
   <div class="wrap">
     <p><b>♞ LearnChess</b> – Learn. Practice. Play. Master.</p>
-    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p>
-    <p class="small" style="color:#9fb0d0">We do not collect personal data from children. © LearnChess</p>
+    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
+    <p class="small" style="color:#9fb0d0">We do not collect personal data from children; ask a parent or guardian before emailing us. © LearnChess</p>
   </div>
 </footer>
 
+<script src="js/chess.min.js"></script>
+<script src="js/chess-board.js"></script>
+<script src="js/play.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

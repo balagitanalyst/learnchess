@@ -3,10 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Practise beginner checkmate-in-one chess puzzles with real legal-move checking, hints and explanations at LearnChess.">
-<title>Chess Puzzles | LearnChess</title>
+<meta name="description" content="Practise beginner checkmate-in-one chess puzzles with interactive legal-move validation, hints and clear explanations at LearnChess.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://learnchess.co.in/chess-puzzles">
+<meta property="og:site_name" content="LearnChess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beginner Checkmate Chess Puzzles | LearnChess">
+<meta property="og:description" content="Practise beginner checkmate-in-one chess puzzles with interactive legal-move validation, hints and clear explanations at LearnChess.">
+<meta property="og:url" content="https://learnchess.co.in/chess-puzzles">
+<title>Beginner Checkmate Chess Puzzles | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Beginner Checkmate Puzzles",
+      "description": "Interactive beginner checkmate-in-one puzzles with hints and explanations.",
+      "url": "https://learnchess.co.in/chess-puzzles",
+      "isAccessibleForFree": true,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://learnchess.co.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Chess Puzzles", "item": "https://learnchess.co.in/chess-puzzles" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,22 +61,32 @@
     <div class="eye">Chess Puzzles</div>
     <h1>Beginner Checkmate Puzzles</h1>
     <p class="lead">Practise finding checkmate in one move. Select a puzzle, tap a piece to see its legal moves, and try to find the winning move.</p>
+    <p class="small" id="puzzle-overall-progress" aria-live="polite"></p>
 
     <div class="grid g3 puzzle-cards" id="puzzle-list">
       <div class="card puzzle-card is-active" data-puzzle-index="0">
-        <span class="badge">Beginner</span>
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
         <h2>Fool's Mate</h2>
         <p>Black to move · Checkmate in 1</p>
         <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="0" aria-label="Load Puzzle 1: Fool's Mate" aria-pressed="true">Play Puzzle 1</button>
       </div>
       <div class="card puzzle-card" data-puzzle-index="1">
-        <span class="badge">Beginner</span>
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
         <h2>Queen and King Checkmate</h2>
         <p>White to move · Checkmate in 1</p>
         <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="1" aria-label="Load Puzzle 2: Queen and King Checkmate" aria-pressed="false">Play Puzzle 2</button>
       </div>
       <div class="card puzzle-card" data-puzzle-index="2">
-        <span class="badge">Beginner</span>
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
         <h2>Queen Checkmate</h2>
         <p>White to move · Checkmate in 1</p>
         <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="2" aria-label="Load Puzzle 3: Queen Checkmate" aria-pressed="false">Play Puzzle 3</button>
@@ -70,7 +109,7 @@
         <div class="puzzle-box is-solution" id="puzzle-explanation" hidden></div>
 
         <div class="puzzle-actions">
-          <button type="button" class="btn s" id="puzzle-hint" aria-expanded="false">Hint</button>
+          <button type="button" class="btn s" id="puzzle-hint" aria-controls="puzzle-hint-box" aria-expanded="false">Hint</button>
           <button type="button" class="btn s" id="puzzle-retry">Retry</button>
           <button type="button" class="btn" id="puzzle-next">Next Puzzle</button>
         </div>
@@ -82,12 +121,16 @@
 <footer>
   <div class="wrap">
     <p><b>♞ LearnChess</b> – Learn. Practice. Play. Master.</p>
-    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p>
-    <p class="small" style="color:#9fb0d0">We do not collect personal data from children. © LearnChess</p>
+    <p><a href="chess-rules.html">Chess Rules</a><a href="learn-chess.html">Learning resources</a><a href="about.html">About &amp; Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
+    <p class="small" style="color:#9fb0d0">We do not collect personal data from children; ask a parent or guardian before emailing us. © LearnChess</p>
   </div>
 </footer>
 
 <script src="js/chess.min.js"></script>
+<script src="js/chess-board.js"></script>
+<script src="js/progress-store.js"></script>
+<script src="js/challenge-engine.js"></script>
+<script src="data/puzzles-data.js"></script>
 <script src="js/puzzles.js"></script>
 <script src="js/main.js"></script>
 </body>

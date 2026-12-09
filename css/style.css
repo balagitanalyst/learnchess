@@ -71,6 +71,10 @@ body {
   line-height: 1.6;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 h1, h2, h3 {
   color: var(--navy);
   line-height: 1.2;
@@ -157,7 +161,7 @@ nav a {
   display: block;
   color: #dfe5f2;
   text-decoration: none;
-  padding: .65rem .25rem;
+  padding: .75rem .25rem;
   font-weight: 500;
 }
 
@@ -371,6 +375,7 @@ ul.tick li:before {
 .board {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
   aspect-ratio: 1;
   border: 4px solid #14213d;
   border-radius: 8px;
@@ -388,6 +393,12 @@ ul.tick li:before {
   justify-content: center;
   min-width: 0;
   min-height: 0;
+}
+
+.sq:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  z-index: 2;
 }
 
 .sq.l {
@@ -496,14 +507,25 @@ th {
 }
 
 /* Learn Page Sticky Demo Container */
-.demo-wrap {
-  position: sticky;
-  top: 76px;
+@media (min-width: 900px) {
+  .demo-wrap {
+    position: sticky;
+    top: 76px;
+  }
 }
 
 /* Chess Puzzles */
 .puzzle-cards {
   margin-top: 1.5rem;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .puzzle-cards .puzzle-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: calc(50% - .5rem);
+    justify-self: center;
+  }
 }
 
 .puzzle-card h2 {
@@ -563,6 +585,11 @@ th {
   border-color: var(--green);
   color: var(--green);
   background: rgba(45, 106, 79, .12);
+}
+
+.board.is-locked {
+  border-color: var(--muted);
+  filter: saturate(.85);
 }
 
 .board.is-locked .sq {
@@ -666,24 +693,30 @@ th {
 
 /* Footer & Focus */
 .skip-link {
-  display: block;
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
   background: #0d1629;
   color: #faf7f0;
-  border-bottom: 1px solid rgba(224, 168, 46, .35);
-  padding: .4rem max(1rem, calc((100% - 1100px) / 2));
-  font-size: .84rem;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: .65rem 1rem;
+  font-size: .92rem;
   font-weight: 600;
   line-height: 1.4;
   text-decoration: underline;
   text-underline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
 }
 
 .skip-link:hover,
 .skip-link:focus,
 .skip-link:focus-visible {
+  top: .75rem;
   color: var(--gold);
   outline: 3px solid var(--gold);
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 
 footer {
@@ -786,11 +819,6 @@ footer a:hover {
 .roadmap-node {
   min-width: 0;
   display: flex;
-}
-
-.roadmap-node:nth-child(n) {
-  grid-column: auto;
-  transform: none;
 }
 
 .roadmap-node.is-final {
@@ -992,4 +1020,230 @@ footer a:hover {
   .roadmap-progress-fill {
     transition: none;
   }
+}
+/* Lesson practice modes, difficulty filters & dark-mode contrast */
+.lesson-layout {
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+#lesson-panel {
+  scroll-margin-top: 76px;
+}
+
+.piece-card.is-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(224, 168, 46, .35), 0 4px 16px rgba(20, 33, 61, .08);
+}
+
+.lesson-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.lesson-top-bar .badge {
+  margin-bottom: 0;
+}
+
+.lesson-modes,
+.lesson-difficulties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .9rem 0;
+}
+
+.lesson-modes .active,
+.lesson-difficulties .active {
+  background: var(--btn);
+  color: var(--btntext);
+  border-color: var(--btn);
+}
+
+.lesson-info {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin: .8rem 0;
+  line-height: 1.6;
+}
+
+.lesson-info p:last-child {
+  margin-bottom: 0;
+}
+
+#challenge-controls {
+  margin-top: .9rem;
+}
+
+#lesson-progress {
+  margin-top: .9rem;
+  text-align: center;
+}
+
+.puzzle-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+
+.puzzle-card-meta .badge {
+  margin-bottom: 0;
+}
+
+.badge.is-solved {
+  background: rgba(45, 106, 79, .14);
+  color: var(--green);
+  border-color: rgba(45, 106, 79, .35);
+}
+
+#puzzle-overall-progress {
+  margin-top: .35rem;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-wrap {
+    position: static;
+  }
+
+  .btn,
+  .btn.s {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
+  }
+}
+
+/* Chess Academy & Play Chess */
+.academy-article {
+  scroll-margin-top: 76px;
+  margin-top: 1.5rem;
+}
+
+.academy-article h2 {
+  margin-bottom: .75rem;
+}
+
+.academy-article h3 {
+  margin-top: 1.1rem;
+  margin-bottom: .45rem;
+}
+
+.academy-article ul {
+  margin: .4rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.academy-article li {
+  margin-bottom: .35rem;
+}
+
+.academy-toc {
+  margin-top: 1.25rem;
+}
+
+.academy-toc a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.academy-toc a h3 {
+  margin-bottom: .35rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: .8rem 0 1rem;
+}
+
+.academy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+.play-layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .play-layout {
+    grid-template-columns: minmax(0, 470px) 1fr;
+    gap: 2rem;
+  }
+}
+
+.play-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.play-moves-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin: .9rem 0;
+  max-height: 220px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-moves-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .play-moves-list {
+    columns: 1;
+  }
+}
+
+.play-rules-note {
+  border-top: 1px solid var(--border);
+  padding-top: .9rem;
+  margin-top: 1rem;
+}
+
+.lesson-overview {
+  margin-top: 2rem;
+}
+
+.lesson-overview ul {
+  margin: .5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.lesson-overview li {
+  margin-bottom: .35rem;
 }

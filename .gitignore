@@ -1,0 +1,36 @@
+# Environment and local secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor local settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Browser QA profiles
+*ChromeQA*/
+chrome-qa/
+
+# Local test output and coverage artifacts
+coverage/
+test-results/
+playwright-report/
