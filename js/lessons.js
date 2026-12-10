@@ -14,6 +14,8 @@
       return;
     }
 
+    var selectorSectionEl = document.getElementById("piece-selector-section");
+    var stripEl = document.getElementById("piece-strip");
     var panelEl = document.getElementById("lesson-panel");
     var backBtn = document.getElementById("back-to-pieces");
     var overallProgressEl = document.getElementById("overall-progress");
@@ -33,7 +35,8 @@
     var nextBtn = document.getElementById("next-challenge");
     var progressEl = document.getElementById("lesson-progress");
 
-    var activePiece = data[0];
+    var activePiece = null;
+    var lastSelectedId = data[0].id;
     var mode = "free";
     var difficultyFilter = "All";
     var engine = null;
@@ -71,23 +74,44 @@
     function renderPieceCards() {
       cardsEl.innerHTML = data.map(function (piece) {
         var prog = getPieceProgress(piece);
-        var isSelected = activePiece && piece.id === activePiece.id;
+        var isSelected = Boolean(activePiece && piece.id === activePiece.id);
         return (
-          '<div class="card piece-card' + (isSelected ? " is-active" : "") + '" data-piece-card="' + piece.id + '">' +
-            '<span class="sym" aria-hidden="true">' + piece.symbol + "</span> " +
-            '<h3 style="display:inline">' + piece.name + "</h3>" +
+          '<article class="card piece-card' + (isSelected ? " is-active" : "") + '" data-piece-card="' + piece.id + '">' +
+            '<div class="piece-card-top">' +
+              '<div class="piece-card-title">' +
+                '<span class="sym" aria-hidden="true">' + piece.symbol + "</span>" +
+                "<h3>" + piece.name + "</h3>" +
+              "</div>" +
+              '<span class="badge">' + prog.total + " challenges</span>" +
+            "</div>" +
             "<p>" + piece.summary + "</p>" +
-            '<div class="bar" aria-hidden="true"><i style="width:' + prog.percentage + '%"></i></div>' +
-            '<p class="small piece-progress-text">' +
-              prog.completed + " of " + prog.total + " challenges completed (" + prog.percentage + "%)" +
-            "</p>" +
-            '<button type="button" class="btn s" data-p="' + piece.id + '" aria-label="Practise ' + piece.name + ' lesson" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
-              "Practise " + piece.name +
-            "</button>" +
-          "</div>"
+            '<div class="piece-card-footer">' +
+              '<div class="bar" aria-hidden="true"><i style="width:' + prog.percentage + '%"></i></div>' +
+              '<p class="small piece-progress-text">' +
+                prog.completed + " of " + prog.total + " completed (" + prog.percentage + "%)" +
+              "</p>" +
+              '<button type="button" class="btn s" data-p="' + piece.id + '" aria-label="Practise ' + piece.name + ' lesson" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+                "Practise " + piece.name +
+              "</button>" +
+            "</div>" +
+          "</article>"
         );
       }).join("");
       renderOverallProgress();
+    }
+
+    function renderPieceStrip() {
+      if (!stripEl) {
+        return;
+      }
+      stripEl.innerHTML = data.map(function (piece) {
+        var isSelected = Boolean(activePiece && piece.id === activePiece.id);
+        return (
+          '<button type="button" class="btn s piece-strip-btn' + (isSelected ? " active" : "") + '" data-p="' + piece.id + '" aria-label="Switch to ' + piece.name + ' lesson" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+            '<span aria-hidden="true">' + piece.symbol + "</span> " + piece.name +
+          "</button>"
+        );
+      }).join("");
     }
 
     function setFeedback(kind, message) {
@@ -128,6 +152,9 @@
     }
 
     function filteredChallenges() {
+      if (!activePiece) {
+        return [];
+      }
       if (difficultyFilter === "All") {
         return activePiece.challenges;
       }
@@ -137,6 +164,9 @@
     }
 
     function renderRules() {
+      if (!activePiece) {
+        return;
+      }
       if (introEl) {
         introEl.textContent = activePiece.introduction;
       }
@@ -146,7 +176,35 @@
       }
     }
 
+    function showSelector(focusPieceId) {
+      activePiece = null;
+      engine = null;
+      boardEl.innerHTML = "";
+      if (selectorSectionEl) {
+        selectorSectionEl.hidden = false;
+      }
+      if (panelEl) {
+        panelEl.hidden = true;
+      }
+      renderPieceCards();
+      renderPieceStrip();
+
+      var targetId = focusPieceId || lastSelectedId;
+      if (cardsEl && typeof cardsEl.scrollIntoView === "function" && typeof window.innerWidth === "number" && window.innerWidth < 900) {
+        cardsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (targetId && cardsEl) {
+        var btn = cardsEl.querySelector('[data-p="' + targetId + '"]');
+        if (btn && typeof btn.focus === "function") {
+          btn.focus();
+        }
+      }
+    }
+
     function startFreePractice() {
+      if (!activePiece) {
+        return;
+      }
       mode = "free";
       engine = null;
       setModeButtons();
@@ -190,6 +248,9 @@
     }
 
     function renderChallengeState(state) {
+      if (!activePiece) {
+        return;
+      }
       var pieceProg = getPieceProgress(activePiece);
 
       if (state.completedLesson) {
@@ -230,6 +291,7 @@
             activePiece.name + " progress: " + pieceProg.completed + " of " + pieceProg.total + " (" + pieceProg.percentage + "%)";
         }
         renderPieceCards();
+        renderPieceStrip();
         return;
       }
 
@@ -290,6 +352,9 @@
     }
 
     function startChallengeMode() {
+      if (!activePiece) {
+        return;
+      }
       mode = "challenge";
       setModeButtons();
       setDifficultyButtons();
@@ -329,8 +394,18 @@
       }
 
       activePiece = found;
+      lastSelectedId = found.id;
       difficultyFilter = "All";
+
+      if (selectorSectionEl) {
+        selectorSectionEl.hidden = true;
+      }
+      if (panelEl) {
+        panelEl.hidden = false;
+      }
+
       renderPieceCards();
+      renderPieceStrip();
 
       if (mode === "challenge") {
         startChallengeMode();
@@ -338,18 +413,23 @@
         startFreePractice();
       }
 
-      if (scrollIntoView && typeof window.innerWidth === "number" && window.innerWidth < 900 && panelEl) {
-        panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (scrollIntoView && panelEl && typeof panelEl.scrollIntoView === "function") {
+        panelEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
-    cardsEl.addEventListener("click", function (event) {
+    function onPieceClick(event) {
       var btn = event.target.closest("[data-p]");
       if (!btn) {
         return;
       }
       selectPiece(btn.dataset.p, true);
-    });
+    }
+
+    cardsEl.addEventListener("click", onPieceClick);
+    if (stripEl) {
+      stripEl.addEventListener("click", onPieceClick);
+    }
 
     if (freeBtn) {
       freeBtn.addEventListener("click", function () {
@@ -410,19 +490,24 @@
 
     if (backBtn) {
       backBtn.addEventListener("click", function () {
-        cardsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        var currentBtn = cardsEl.querySelector('[data-p="' + activePiece.id + '"]');
-        if (currentBtn && typeof currentBtn.focus === "function") {
-          currentBtn.focus();
-        }
+        showSelector(lastSelectedId);
       });
     }
 
-    selectPiece(data[0].id, false);
+    // Initial landing view: show the 6 piece cards as primary focus without mounting an empty board
+    renderPieceCards();
+    renderPieceStrip();
+    if (selectorSectionEl) {
+      selectorSectionEl.hidden = false;
+    }
+    if (panelEl) {
+      panelEl.hidden = true;
+    }
 
     window.LearnChess = window.LearnChess || {};
     window.LearnChess.lessonController = {
       selectPiece: selectPiece,
+      showSelector: showSelector,
       startFreePractice: startFreePractice,
       startChallengeMode: startChallengeMode,
       setDifficulty: function (diff) {
@@ -433,7 +518,8 @@
       },
       getState: function () {
         return {
-          pieceId: activePiece.id,
+          view: activePiece ? "workspace" : "selector",
+          pieceId: activePiece ? activePiece.id : null,
           mode: mode,
           difficultyFilter: difficultyFilter,
           engineState: engine ? engine.getState() : null

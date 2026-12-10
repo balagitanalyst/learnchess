@@ -61,22 +61,31 @@
   <div class="wrap sec">
     <div class="eye">Learn Chess</div>
     <h1>Meet the six chess pieces</h1>
-    <p class="lead">Choose any chess piece below to read how it moves, explore freely on the board, or solve guided challenges.</p>
+    <p class="lead">Choose any chess piece below to read how it moves, explore freely on the board, or solve eight progressive challenges.</p>
     <p class="small" id="overall-progress" aria-live="polite">Loading lesson progress…</p>
 
-    <div class="grid g2 lesson-layout">
-      <div class="grid" id="pc" aria-label="Chess piece selector"></div>
+    <section id="piece-selector-section" aria-labelledby="piece-selector-heading">
+      <h2 id="piece-selector-heading" class="small">Select a chess piece to begin</h2>
+      <div class="grid g3 lesson-cards-grid" id="pc" aria-label="Chess piece selector"></div>
+    </section>
 
-      <div class="demo-wrap" id="lesson-panel">
-        <div class="card">
+    <section class="lesson-workspace" id="lesson-panel" aria-label="Active chess piece lesson" hidden>
+      <div class="workspace-topbar">
+        <button type="button" class="btn s" id="back-to-pieces">← All pieces</button>
+        <div class="piece-strip" id="piece-strip" role="group" aria-label="Switch chess piece"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="workspace-board-col">
+          <div class="bw" id="db"></div>
+          <div id="lesson-progress" class="small" aria-live="polite"></div>
+        </div>
+
+        <div class="card workspace-info-col">
           <div class="lesson-top-bar">
-            <button type="button" class="btn s" id="back-to-pieces">← All pieces</button>
+            <h2 id="dt">Select a piece</h2>
             <span class="badge" id="challenge-difficulty" hidden>Beginner</span>
           </div>
-
-          <h2 id="dt">Select a piece</h2>
-          <p id="lesson-intro"></p>
-          <div id="lesson-rules" class="lesson-info"></div>
 
           <div class="lesson-modes" role="group" aria-label="Choose practice mode">
             <button type="button" class="btn s active" id="free-mode" aria-pressed="true">Free Practice</button>
@@ -92,8 +101,6 @@
 
           <div id="lesson-instructions" class="lesson-info" aria-live="polite"></div>
 
-          <div id="db"></div>
-
           <div id="challenge-controls" hidden>
             <div class="puzzle-feedback" id="challenge-feedback" role="status" aria-live="polite" hidden></div>
             <div class="puzzle-box" id="challenge-hint-box" hidden></div>
@@ -105,10 +112,11 @@
             </div>
           </div>
 
-          <div id="lesson-progress" class="small" aria-live="polite"></div>
+          <p id="lesson-intro"></p>
+          <div id="lesson-rules" class="lesson-info"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <section class="card lesson-overview" aria-labelledby="lesson-overview-heading">
       <h2 id="lesson-overview-heading">Six-Piece Interactive Curriculum Overview</h2>

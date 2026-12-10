@@ -1247,3 +1247,217 @@ footer a:hover {
 .lesson-overview li {
   margin-bottom: .35rem;
 }
+
+/* Phase 8: Learn Chess Selection Screen & Balanced Workspace */
+#piece-selector-heading {
+  margin: .4rem 0 .2rem;
+  font-weight: 600;
+}
+
+.lesson-cards-grid {
+  margin-top: 1rem;
+  align-items: stretch;
+}
+
+.piece-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.piece-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+
+.piece-card-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.piece-card-title h3 {
+  margin: 0;
+}
+
+.piece-card-top .badge {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.piece-card-footer {
+  margin-top: auto;
+  padding-top: .5rem;
+}
+
+.piece-card-footer .btn {
+  width: 100%;
+}
+
+.lesson-workspace {
+  margin-top: 1.4rem;
+  scroll-margin-top: 76px;
+}
+
+.workspace-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, .06);
+}
+
+.piece-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.piece-strip-btn.active {
+  background: var(--btn);
+  color: var(--btntext);
+  border-color: var(--btn);
+}
+
+.workspace-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.workspace-board-col .bw {
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+}
+
+.workspace-info-col .lesson-top-bar h2 {
+  margin: 0;
+}
+
+/* Phase 8: Visual Chess Rules Cards & Diagrams */
+.rules-container {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.rules-subtitle {
+  margin-top: .25rem;
+  margin-bottom: 1.25rem;
+}
+
+.rule-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, .06);
+}
+
+@media (min-width: 760px) {
+  .rule-card:not(.rule-card-wide) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(200px, 240px);
+  }
+}
+
+.rule-card-text h3 {
+  margin-bottom: .5rem;
+}
+
+.rule-card-text p:last-child {
+  margin-bottom: 0;
+}
+
+.rule-steps {
+  margin: .5rem 0 .25rem;
+  padding-left: 1.25rem;
+}
+
+.rule-steps li {
+  margin-bottom: .35rem;
+}
+
+.rule-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.rule-svg {
+  display: block;
+  width: 100%;
+  max-width: 224px;
+  height: auto;
+  margin-inline: auto;
+  border: 2px solid #14213d;
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.rule-figure figcaption {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: .45rem;
+  line-height: 1.4;
+}
+
+.piece-moves-grid {
+  display: grid;
+  gap: .9rem;
+  margin-top: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+
+@media (min-width: 500px) {
+  .piece-moves-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 760px) {
+  .piece-moves-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.piece-move-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .75rem;
+  text-align: center;
+}
+
+.piece-move-item h4 {
+  margin: 0 0 .5rem;
+  font-size: .95rem;
+  color: var(--navy);
+}
+
+.piece-move-item .rule-svg {
+  max-width: 156px;
+}
+
+.rules-next-card {
+  margin-top: 1.5rem;
+}
