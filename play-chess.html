@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Play a free local two-player chess game with legal move validation, castling, en passant, promotion, check, checkmate, undo and restart at LearnChess.">
+<meta name="description" content="Play a free local two-player chess game with optional chess clocks, custom player profiles, pawn promotion choices, move history, captured pieces and board themes at LearnChess.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://learnchess.co.in/play-chess">
 <meta property="og:site_name" content="LearnChess">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Play Local Two-Player Chess | LearnChess">
-<meta property="og:description" content="Play a free local two-player chess game with legal move validation, castling, en passant, promotion, check, checkmate, undo and restart at LearnChess.">
+<meta property="og:description" content="Play a free local two-player chess game with optional chess clocks, custom player profiles, pawn promotion choices, move history, captured pieces and board themes at LearnChess.">
 <meta property="og:url" content="https://learnchess.co.in/play-chess">
 <title>Play Local Two-Player Chess | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
@@ -21,7 +21,7 @@
     {
       "@type": "WebPage",
       "name": "Local Two-Player Chess",
-      "description": "Play local face-to-face two-player chess in the browser with legal move checking, move history, undo and restart.",
+      "description": "Play local face-to-face two-player chess in the browser with legal move checking, optional chess clocks, move history, captured pieces and board customization.",
       "url": "https://learnchess.co.in/play-chess",
       "isAccessibleForFree": true,
       "inLanguage": "en"
@@ -57,33 +57,212 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-  <div class="wrap sec">
+  <div class="wrap sec play-stage" id="play-stage" data-board-theme="classic" data-board-frame="classic" data-board-coords="true" data-piece-style="classic">
     <div class="eye">Play Chess</div>
     <h1>Local Two-Player Chess</h1>
-    <p class="lead">Play a complete game face-to-face on one screen. Select any piece to highlight its legal moves—all rules including castling, en passant, promotion, check, checkmate and stalemate are enforced automatically.</p>
+    <p class="lead">Play face-to-face on one screen with full chess rules, optional chess clocks, promotion choices, player profiles and custom board themes.</p>
 
-    <div class="play-layout">
-      <div class="bw" id="play-board"></div>
+    <div class="play-layout play-enhanced-layout">
+      <div class="play-board-column">
+        <section class="play-player-bar" id="player-panel-b" aria-label="Black player status">
+          <div class="play-player-identity">
+            <div class="play-avatar-wrap" id="player-avatar-b" aria-hidden="true"></div>
+            <div class="play-player-meta">
+              <div class="play-player-name-row">
+                <strong class="play-player-name" id="player-name-b">Black</strong>
+                <span class="badge play-side-tag">Black</span>
+                <span class="play-active-badge" id="player-badge-b" hidden>Active turn</span>
+              </div>
+              <div class="play-captures-row" id="captured-b" aria-label="Pieces captured by Black"></div>
+            </div>
+          </div>
+          <div class="play-clock-box" id="clock-box-b" aria-live="off">
+            <span class="play-clock-label">Black Clock</span>
+            <strong class="play-clock-time" id="clock-b">--:--</strong>
+          </div>
+        </section>
 
-      <section class="card" aria-label="Game status and moves">
+        <div class="play-board-frame-wrap">
+          <div class="bw" id="play-board"></div>
+
+          <div class="play-promo-overlay" id="play-promo-dialog" role="dialog" aria-modal="true" aria-labelledby="play-promo-title" hidden>
+            <div class="card play-promo-card">
+              <h2 id="play-promo-title">Choose promotion piece</h2>
+              <p class="small">Select a piece for your promoted pawn, or cancel to adjust your move.</p>
+              <div class="play-promo-choices" id="play-promo-choices">
+                <button type="button" class="btn play-promo-btn" data-promo="q">Queen</button>
+                <button type="button" class="btn play-promo-btn" data-promo="r">Rook</button>
+                <button type="button" class="btn play-promo-btn" data-promo="b">Bishop</button>
+                <button type="button" class="btn play-promo-btn" data-promo="n">Knight</button>
+              </div>
+              <button type="button" class="btn s play-promo-cancel" id="play-promo-cancel">Cancel move</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="play-player-bar" id="player-panel-w" aria-label="White player status">
+          <div class="play-player-identity">
+            <div class="play-avatar-wrap" id="player-avatar-w" aria-hidden="true"></div>
+            <div class="play-player-meta">
+              <div class="play-player-name-row">
+                <strong class="play-player-name" id="player-name-w">White</strong>
+                <span class="badge play-side-tag">White</span>
+                <span class="play-active-badge" id="player-badge-w" hidden>Active turn</span>
+              </div>
+              <div class="play-captures-row" id="captured-w" aria-label="Pieces captured by White"></div>
+            </div>
+          </div>
+          <div class="play-clock-box" id="clock-box-w" aria-live="off">
+            <span class="play-clock-label">White Clock</span>
+            <strong class="play-clock-time" id="clock-w">--:--</strong>
+          </div>
+        </section>
+      </div>
+
+      <section class="card play-side-panel" aria-label="Game controls, history and setup">
         <div class="play-status-row">
           <p class="turn-pill" id="play-turn"><span class="turn-dot w" aria-hidden="true"></span><span>White to move</span></p>
-          <span class="badge" id="play-move-count">0 half-moves</span>
+          <div class="play-badges-group">
+            <span class="badge" id="play-clock-badge">Untimed</span>
+            <span class="badge" id="play-move-count">0 half-moves</span>
+          </div>
+        </div>
+
+        <div class="play-action-bar" role="group" aria-label="Match actions">
+          <button type="button" class="btn s" id="play-start-btn">Start Game</button>
+          <button type="button" class="btn s o" id="play-pause-btn" hidden>Pause</button>
+          <button type="button" class="btn s o" id="play-reset-btn">Reset</button>
+          <button type="button" class="btn s o" id="play-resign-btn">Resign</button>
+          <button type="button" class="btn s o" id="play-draw-btn">Agree Draw</button>
+        </div>
+
+        <div class="puzzle-box play-confirm-box" id="play-confirm-box" role="alertdialog" aria-labelledby="play-confirm-msg" hidden>
+          <p id="play-confirm-msg"></p>
+          <div class="play-confirm-actions">
+            <button type="button" class="btn s" id="play-confirm-yes">Confirm</button>
+            <button type="button" class="btn s o" id="play-confirm-no">Cancel</button>
+          </div>
         </div>
 
         <div class="puzzle-feedback" id="play-move-notice" role="status" aria-live="polite" hidden></div>
 
-        <h2>Move History</h2>
-        <div class="play-moves-box" id="play-moves" aria-live="polite">
+        <section class="puzzle-box is-solution play-result-card" id="play-result-card" aria-label="Game result summary" hidden>
+          <h2 id="play-result-title">Game Over</h2>
+          <p id="play-result-subtitle"></p>
+          <p class="small" id="play-result-meta"></p>
+          <div class="play-result-actions">
+            <button type="button" class="btn s" id="play-new-game-btn">New Game</button>
+            <button type="button" class="btn s o" id="play-copy-result-btn">Copy Result</button>
+            <button type="button" class="btn s o" id="play-share-result-btn" hidden>Share Result</button>
+          </div>
+          <p class="small play-share-status" id="play-share-status" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <div class="play-section-head">
+          <h2>Move History</h2>
+          <button type="button" class="btn s o" id="play-copy-moves-btn">Copy Moves</button>
+        </div>
+        <div class="play-moves-box" id="play-moves" role="region" aria-label="Move history" aria-live="polite">
           <p class="small">No moves played yet. Select a white piece (for example e2 to e4) to start the game.</p>
         </div>
 
+        <div class="play-panel-tabs" role="tablist" aria-label="Play Chess settings panels">
+          <button type="button" class="btn s active" role="tab" id="tab-setup" aria-selected="true" aria-controls="panel-setup">Time Control</button>
+          <button type="button" class="btn s o" role="tab" id="tab-profiles" aria-selected="false" aria-controls="panel-profiles">Players</button>
+          <button type="button" class="btn s o" role="tab" id="tab-customizer" aria-selected="false" aria-controls="panel-customizer">Board Theme</button>
+        </div>
+
+        <section class="play-tab-panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+          <h3>Clock Preset</h3>
+          <p class="small" id="play-timer-help">Select a time control before pressing Start Game. Untimed mode stays ready for immediate casual play.</p>
+          <div class="play-preset-grid" id="play-preset-grid" role="group" aria-label="Time control presets">
+            <button type="button" class="btn s active" data-preset="untimed" aria-pressed="true">Untimed</button>
+            <button type="button" class="btn s o" data-preset="3+0" aria-pressed="false">3 + 0</button>
+            <button type="button" class="btn s o" data-preset="5+3" aria-pressed="false">5 + 3</button>
+            <button type="button" class="btn s o" data-preset="10+0" aria-pressed="false">10 + 0</button>
+            <button type="button" class="btn s o" data-preset="15+10" aria-pressed="false">15 + 10</button>
+            <button type="button" class="btn s o" data-preset="custom" aria-pressed="false">Custom</button>
+          </div>
+          <div class="play-custom-clock" id="play-custom-clock" hidden>
+            <label>Minutes (1–60) <input type="number" id="custom-minutes" min="1" max="60" value="10"></label>
+            <label>Increment sec (0–30) <input type="number" id="custom-increment" min="0" max="30" value="5"></label>
+            <button type="button" class="btn s" id="apply-custom-clock">Set Custom Clock</button>
+          </div>
+          <p class="small play-error-text" id="custom-clock-error" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="play-tab-panel" id="panel-profiles" role="tabpanel" aria-labelledby="tab-profiles" hidden>
+          <h3>Player Profiles</h3>
+          <p class="small">Names and resized raster avatars stay on your device in local browser storage and are never uploaded.</p>
+          <div class="play-profile-editor-grid">
+            <div class="play-profile-card" data-edit-side="w">
+              <h4>White Player</h4>
+              <label>Name <input type="text" id="profile-input-name-w" maxlength="28" value="White"></label>
+              <div class="play-avatar-picker" id="avatar-picker-w" role="group" aria-label="White built-in avatars"></div>
+              <div class="play-upload-row">
+                <button type="button" class="btn s o play-upload-btn" id="profile-upload-btn-w" aria-controls="profile-upload-w" aria-label="Upload photo for White">Upload Photo</button>
+                <input type="file" id="profile-upload-w" accept="image/png,image/jpeg,image/webp" hidden tabindex="-1" aria-hidden="true">
+                <button type="button" class="btn s o" id="profile-clear-photo-w">Clear Photo</button>
+              </div>
+              <p class="small play-error-text" id="profile-error-w" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="play-profile-card" data-edit-side="b">
+              <h4>Black Player</h4>
+              <label>Name <input type="text" id="profile-input-name-b" maxlength="28" value="Black"></label>
+              <div class="play-avatar-picker" id="avatar-picker-b" role="group" aria-label="Black built-in avatars"></div>
+              <div class="play-upload-row">
+                <button type="button" class="btn s o play-upload-btn" id="profile-upload-btn-b" aria-controls="profile-upload-b" aria-label="Upload photo for Black">Upload Photo</button>
+                <input type="file" id="profile-upload-b" accept="image/png,image/jpeg,image/webp" hidden tabindex="-1" aria-hidden="true">
+                <button type="button" class="btn s o" id="profile-clear-photo-b">Clear Photo</button>
+              </div>
+              <p class="small play-error-text" id="profile-error-b" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+          <div class="play-panel-footer">
+            <button type="button" class="btn s o" id="profiles-reset-all">Reset All Profiles</button>
+          </div>
+        </section>
+
+        <section class="play-tab-panel" id="panel-customizer" role="tabpanel" aria-labelledby="tab-customizer" hidden>
+          <div class="play-customizer-head">
+            <h3>Board &amp; Piece Appearance</h3>
+            <span class="badge" id="customizer-preview-badge" hidden>Previewing</span>
+          </div>
+          <p class="small">Applies only to Play Chess. Lessons, Puzzles and Homepage keep their standard appearance.</p>
+
+          <div class="play-cust-group">
+            <span class="play-cust-label">Board Palette</span>
+            <div class="play-cust-options" id="cust-palettes" role="group" aria-label="Board palette choices"></div>
+          </div>
+
+          <div class="play-cust-group">
+            <span class="play-cust-label">Board Frame</span>
+            <div class="play-cust-options" id="cust-frames" role="group" aria-label="Board frame choices"></div>
+          </div>
+
+          <div class="play-cust-group">
+            <span class="play-cust-label">Piece Style</span>
+            <div class="play-cust-options" id="cust-pieces" role="group" aria-label="Piece style choices"></div>
+          </div>
+
+          <label class="play-coords-toggle">
+            <input type="checkbox" id="cust-coords" checked>
+            <span>Show board coordinates (a–h, 1–8)</span>
+          </label>
+
+          <div class="play-panel-footer">
+            <button type="button" class="btn s" id="cust-apply">Apply</button>
+            <button type="button" class="btn s o" id="cust-cancel">Cancel</button>
+            <button type="button" class="btn s o" id="cust-restore">Restore Defaults</button>
+          </div>
+        </section>
+
         <div class="play-rules-note">
-          <h3>How to use this board</h3>
+          <h3>Quick Guide</h3>
           <ul>
-            <li><strong>Special moves:</strong> Move your King two squares towards a Rook to castle; capture diagonally onto the skipped square immediately to play <em>en passant</em>; pawns reaching the far rank automatically promote to a Queen.</li>
-            <li><strong>Undo &amp; Restart:</strong> Use <strong>Undo move</strong> below the board to take back a turn (including after checkmate or stalemate), or <strong>Reset board</strong> to begin a fresh game.</li>
-            <li><strong>Planned modes (not yet available):</strong> Computer opponent practice and online multiplayer are planned for a later phase and are not active on this page yet.</li>
+            <li><strong>Special moves:</strong> Move your King two squares towards a Rook to castle; capture diagonally onto the skipped square immediately to play <em>en passant</em>; reaching the far rank opens the Pawn Promotion selector.</li>
+            <li><strong>Timed vs Untimed:</strong> Undo works in Untimed games; once a timed clock starts via Start Game, Undo is locked to keep timed play fair.</li>
           </ul>
           <div class="academy-links">
             <a class="btn s" href="learn-chess.html">Piece Lessons</a>
@@ -105,6 +284,9 @@
 
 <script src="js/chess.min.js"></script>
 <script src="js/chess-board.js"></script>
+<script src="js/play-timer.js"></script>
+<script src="js/play-profiles.js"></script>
+<script src="js/play-customizer.js"></script>
 <script src="js/play.js"></script>
 <script src="js/main.js"></script>
 </body>

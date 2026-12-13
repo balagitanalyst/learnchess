@@ -13,6 +13,40 @@
     return { from: move.from, to: move.to };
   }
 
+  function sanitizePieceMarkup(html) {
+    if (typeof html !== "string") {
+      return "";
+    }
+    var trimmed = html.trim();
+    if (!trimmed) {
+      return "";
+    }
+    return trimmed
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/javascript:/gi, "");
+  }
+
+  function cloneHistoryVerbose(game) {
+    return game.history({ verbose: true }).map(function (entry) {
+      var copy = {
+        color: entry.color,
+        from: entry.from,
+        to: entry.to,
+        flags: entry.flags,
+        piece: entry.piece,
+        san: entry.san
+      };
+      if (entry.captured) {
+        copy.captured = entry.captured;
+      }
+      if (entry.promotion) {
+        copy.promotion = entry.promotion;
+      }
+      return copy;
+    });
+  }
+
   function Board(el, fen, options) {
     if (!el) {
       return null;
@@ -28,9 +62,12 @@
     var showControls = options.showControls !== false;
     var highlightLastMove = options.highlightLastMove !== false;
     var isLocked = Boolean(options.locked);
+    var undoEnabled = options.allowUndo !== false;
     var onMove = typeof options.onMove === "function" ? options.onMove : null;
     var onUndo = typeof options.onUndo === "function" ? options.onUndo : null;
     var onReset = typeof options.onReset === "function" ? options.onReset : null;
+    var onPromotion = typeof options.onPromotion === "function" ? options.onPromotion : null;
+    var renderPiece = typeof options.renderPiece === "function" ? options.renderPiece : null;
 
     var initialFen = fen || START_FEN;
     var game = new window.Chess();
@@ -41,6 +78,8 @@
 
     var sel = null;
     var lastMove = null;
+    var pendingPromotion = null;
+    var statusOverride = null;
 
     el.innerHTML =
       '<div class="board" role="group" aria-label="Chessboard"></div>' +
@@ -55,6 +94,17 @@
     var boardEl = el.querySelector(".board");
     var statusEl = el.querySelector(".st");
     var controlsEl = el.querySelector(".bc");
+    var undoBtn = controlsEl && typeof controlsEl.querySelector === "function"
+      ? controlsEl.querySelector('[data-a="u"]')
+      : null;
+
+    function syncControls() {
+      if (!undoBtn) {
+        return;
+      }
+      undoBtn.disabled = !undoEnabled;
+      undoBtn.setAttribute("aria-disabled", undoEnabled ? "false" : "true");
+    }
 
     function status() {
       var side = game.turn() === "w" ? "White" : "Black";
@@ -121,18 +171,29 @@
             label += ", in check";
           }
 
+          var pieceHtml = "";
+          if (piece) {
+            var customPiece = renderPiece
+              ? sanitizePieceMarkup(renderPiece({ type: piece.type, color: piece.color, square: sq }))
+              : "";
+            pieceHtml = customPiece
+              ? '<span class="pc ' + piece.color + '" aria-hidden="true">' + customPiece + "</span>"
+              : '<span class="pc ' + piece.color + '">' + GLYPHS[piece.type] + "</span>";
+          }
+
           html +=
             '<button type="button" class="' + cls + '" data-s="' + sq + '" aria-label="' + label + '"' + (isLocked ? " disabled" : "") + ">" +
             (c === 0 ? '<span class="co r">' + (8 - r) + "</span>" : "") +
             (r === 7 ? '<span class="co f">' + FILES[c] + "</span>" : "") +
-            (piece ? '<span class="pc ' + piece.color + '">' + GLYPHS[piece.type] + "</span>" : "") +
+            pieceHtml +
             "</button>";
         }
       }
 
       boardEl.innerHTML = html;
-      statusEl.textContent = status();
+      statusEl.textContent = typeof statusOverride === "string" && statusOverride ? statusOverride : status();
       boardEl.dataset.disabled = disableSquares ? "true" : "false";
+      syncControls();
     }
 
     function load(newFen) {
@@ -145,6 +206,8 @@
       initialFen = newFen;
       sel = null;
       lastMove = null;
+      pendingPromotion = null;
+      statusOverride = null;
       draw();
       return true;
     }
@@ -152,12 +215,27 @@
     function lock() {
       isLocked = true;
       sel = null;
+      pendingPromotion = null;
       draw();
     }
 
     function unlock() {
       isLocked = false;
       draw();
+    }
+
+    function setUndoEnabled(enabled) {
+      undoEnabled = Boolean(enabled);
+      syncControls();
+      return undoEnabled;
+    }
+
+    function setStatusText(text) {
+      statusOverride = typeof text === "string" && text.trim() ? text.trim() : null;
+      if (statusEl) {
+        statusEl.textContent = statusOverride || status();
+      }
+      return statusOverride;
     }
 
     function setLastMove(move) {
@@ -172,6 +250,7 @@
         initialFen: initialFen,
         turn: game.turn(),
         locked: isLocked,
+        undoEnabled: undoEnabled,
         selected: sel,
         lastMove: lastMove ? { from: lastMove.from, to: lastMove.to } : null,
         inCheck: game.in_check(),
@@ -179,44 +258,117 @@
         inStalemate: game.in_stalemate(),
         inDraw: game.in_draw(),
         gameOver: game.game_over(),
-        history: game.history()
+        history: game.history(),
+        historyVerbose: cloneHistoryVerbose(game)
       };
+    }
+
+    function commitBoardMove(moveSpec) {
+      var move = game.move(moveSpec);
+      if (!move) {
+        draw();
+        return null;
+      }
+      var prevLastMove = lastMove;
+      lastMove = highlightLastMove ? { from: move.from, to: move.to } : null;
+
+      if (onMove) {
+        var accepted = onMove(move, game);
+        if (accepted === false) {
+          game.undo();
+          lastMove = prevLastMove;
+          draw();
+          return null;
+        }
+      }
+
+      draw();
+      return move;
+    }
+
+    function performUndo() {
+      if (!undoEnabled) {
+        return false;
+      }
+      pendingPromotion = null;
+      var undone = game.undo();
+      sel = null;
+      if (undone) {
+        statusOverride = null;
+        var hist = game.history({ verbose: true });
+        lastMove = highlightLastMove && hist.length
+          ? { from: hist[hist.length - 1].from, to: hist[hist.length - 1].to }
+          : null;
+        draw();
+        if (onUndo) {
+          onUndo(game);
+        }
+        return true;
+      }
+      draw();
+      return false;
     }
 
     boardEl.addEventListener("click", function (event) {
       var target = event.target.closest(".sq");
-      if (!target || isLocked || game.game_over()) {
+      if (!target || isLocked || game.game_over() || pendingPromotion) {
         return;
       }
 
       var sq = target.dataset.s;
-      var legal = sel
-        ? game.moves({ square: sel, verbose: true }).some(function (m) {
+      var matchingMoves = sel
+        ? game.moves({ square: sel, verbose: true }).filter(function (m) {
             return m.to === sq;
           })
-        : false;
+        : [];
+      var legal = matchingMoves.length > 0;
 
       if (legal) {
-        var move = game.move({ from: sel, to: sq, promotion: "q" });
-        sel = null;
+        var fromSq = sel;
+        var isPromotionMove = matchingMoves.some(function (m) {
+          return Boolean(m.promotion);
+        });
 
-        if (move) {
-          var prevLastMove = lastMove;
-          lastMove = highlightLastMove ? { from: move.from, to: move.to } : null;
+        if (isPromotionMove && onPromotion) {
+          var req = {
+            from: fromSq,
+            to: sq,
+            color: game.turn(),
+            captured: matchingMoves[0] && matchingMoves[0].captured ? matchingMoves[0].captured : null
+          };
+          var resolved = false;
+          pendingPromotion = req;
+          sel = null;
+          draw();
 
-          if (onMove) {
-            var accepted = onMove(move, game);
-            if (accepted === false) {
-              game.undo();
-              lastMove = prevLastMove;
+          onPromotion({
+            from: req.from,
+            to: req.to,
+            color: req.color,
+            captured: req.captured
+          }, function choose(pieceType) {
+            if (resolved || pendingPromotion !== req) {
+              return false;
             }
-          }
+            resolved = true;
+            pendingPromotion = null;
+            var isValidPromo = pieceType === "q" || pieceType === "r" || pieceType === "b" || pieceType === "n";
+            if (!isValidPromo) {
+              draw();
+              return false;
+            }
+            return Boolean(commitBoardMove({ from: req.from, to: req.to, promotion: pieceType }));
+          });
+          return;
         }
-      } else {
-        var piece = game.get(sq);
-        sel = piece && piece.color === game.turn() && sq !== sel ? sq : null;
+
+        sel = null;
+        commitBoardMove({ from: fromSq, to: sq, promotion: "q" });
+        return;
       }
 
+      var piece = game.get(sq);
+      sel = piece && piece.color === game.turn() && sq !== sel ? sq : null;
       draw();
     });
 
@@ -229,24 +381,13 @@
 
         var action = btn.dataset.a;
         if (action === "u") {
-          var undone = game.undo();
-          sel = null;
-          if (undone) {
-            var hist = game.history({ verbose: true });
-            lastMove = highlightLastMove && hist.length
-              ? { from: hist[hist.length - 1].from, to: hist[hist.length - 1].to }
-              : null;
-            draw();
-            if (onUndo) {
-              onUndo(game);
-            }
-          } else {
-            draw();
-          }
+          performUndo();
         } else if (action === "r") {
+          pendingPromotion = null;
           game.load(initialFen);
           sel = null;
           lastMove = null;
+          statusOverride = null;
           draw();
           if (onReset) {
             onReset(game);
@@ -261,6 +402,9 @@
       load: load,
       lock: lock,
       unlock: unlock,
+      undo: performUndo,
+      setUndoEnabled: setUndoEnabled,
+      setStatusText: setStatusText,
       setLastMove: setLastMove,
       getState: getState,
       redraw: draw
