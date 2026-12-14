@@ -1182,6 +1182,231 @@ footer a:hover {
   margin-top: 1rem;
 }
 
+/* Phase 4A: Chess Guides & Beginner Articles */
+.guide-shell {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.guide-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  font-size: .88rem;
+  color: var(--muted);
+  margin-bottom: .75rem;
+}
+
+.guide-breadcrumb a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.guide-hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.35rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, .06);
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  margin-bottom: .65rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.guide-meta .badge {
+  margin-bottom: 0;
+}
+
+.guide-hero .lead {
+  margin: .65rem 0 0;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.guide-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.guide-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-top: auto;
+}
+
+.guide-article {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, .05);
+}
+
+.guide-article section {
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.guide-article section:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.guide-article h2 {
+  margin-bottom: .6rem;
+}
+
+.guide-article h3 {
+  margin-top: 1rem;
+  margin-bottom: .45rem;
+}
+
+.guide-article p,
+.guide-article li {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.guide-article ul,
+.guide-article ol {
+  margin: .45rem 0 .95rem;
+  padding-left: 1.35rem;
+}
+
+.guide-article li {
+  margin-bottom: .4rem;
+}
+
+.guide-callout {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: .95rem 1.1rem;
+  margin: 1rem 0;
+}
+
+.guide-diagram-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin: 1rem 0;
+}
+
+@media (min-width: 680px) {
+  .guide-diagram-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guide-diagram-grid.is-three {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .guide-diagram-grid.is-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
+  .guide-diagram-grid.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-diagram-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.guide-diagram-card .rule-svg {
+  max-width: 210px;
+}
+
+.guide-cta-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.guide-related {
+  margin-top: 1.35rem;
+}
+
+.guide-related-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-top: .75rem;
+}
+
+@media (min-width: 720px) {
+  .guide-related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-toc-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .95rem 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.guide-toc-box ol {
+  margin: .4rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.guide-toc-box a {
+  display: inline-block;
+  padding: .2rem 0;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .guide-hero,
+  .guide-article,
+  .guide-cta-box {
+    padding: 1rem;
+  }
+}
+
 .play-layout {
   display: grid;
   gap: 1.5rem;
