@@ -18,8 +18,10 @@
     var boardWrap = document.getElementById("pb");
     var panelEl = document.getElementById("puzzle-panel");
     var listEl = document.getElementById("puzzle-list");
+    var filterEl = document.getElementById("puzzle-categories");
     var overallProgressEl = document.getElementById("puzzle-overall-progress");
     var progressEl = document.getElementById("puzzle-progress");
+    var categoryEl = document.getElementById("puzzle-category");
     var difficultyEl = document.getElementById("puzzle-difficulty");
     var titleEl = document.getElementById("puzzle-title");
     var sideEl = document.getElementById("puzzle-side");
@@ -27,6 +29,7 @@
     var feedbackEl = document.getElementById("puzzle-feedback");
     var hintBoxEl = document.getElementById("puzzle-hint-box");
     var explanationEl = document.getElementById("puzzle-explanation");
+    var guideLinkEl = document.getElementById("puzzle-guide-link");
     var hintBtn = document.getElementById("puzzle-hint");
     var retryBtn = document.getElementById("puzzle-retry");
     var nextBtn = document.getElementById("puzzle-next");
@@ -36,6 +39,7 @@
     }
 
     var engine = null;
+    var activeCategory = "all";
 
     function getCompletedIds() {
       if (ProgressStore && typeof ProgressStore.getCompletedPuzzles === "function") {
@@ -59,6 +63,10 @@
       overallProgressEl.textContent = solvedCount + " of " + PUZZLES.length + " puzzles solved";
     }
 
+    function getCategoryLabel(puzzle) {
+      return puzzle.categoryLabel || puzzle.category || "Checkmate in 1";
+    }
+
     function renderDynamicCardList(activeIndex, solvedSet) {
       if (!listEl) {
         return;
@@ -66,18 +74,43 @@
       listEl.innerHTML = PUZZLES.map(function (puzzle, idx) {
         var isActive = idx === activeIndex;
         var isSolved = solvedSet.indexOf(puzzle.id) !== -1;
+        var cat = puzzle.category || "checkmate-in-1";
+        var isHidden = activeCategory !== "all" && cat !== activeCategory;
         return (
-          '<div class="card puzzle-card' + (isActive ? " is-active" : "") + (isSolved ? " is-solved" : "") + '" data-puzzle-index="' + idx + '">' +
+          '<div class="card puzzle-card' + (isActive ? " is-active" : "") + (isSolved ? " is-solved" : "") + '" data-puzzle-index="' + idx + '" data-category="' + escapeHtml(cat) + '"' + (isHidden ? " hidden" : "") + ">" +
             '<div class="puzzle-card-meta">' +
               '<span class="badge">' + escapeHtml(puzzle.difficulty) + "</span>" +
               '<span class="badge is-solved" data-puzzle-status' + (isSolved ? "" : " hidden") + ">Solved</span>" +
             "</div>" +
             "<h2>" + escapeHtml(puzzle.title) + "</h2>" +
-            "<p>" + escapeHtml(puzzle.side) + " to move · Checkmate in 1</p>" +
+            "<p>" + escapeHtml(puzzle.side) + " to move · " + escapeHtml(getCategoryLabel(puzzle)) + "</p>" +
             '<button type="button" class="btn s puzzle-card-btn" data-select-puzzle="' + idx + '" aria-label="Load Puzzle ' + (idx + 1) + ": " + escapeHtml(puzzle.title) + '" aria-pressed="' + (isActive ? "true" : "false") + '">Play Puzzle ' + (idx + 1) + "</button>" +
           "</div>"
         );
       }).join("");
+    }
+
+    function applyCategoryFilter(cat) {
+      activeCategory = cat || "all";
+      if (filterEl && typeof filterEl.querySelectorAll === "function") {
+        var filterBtns = filterEl.querySelectorAll("[data-category-filter]");
+        for (var i = 0; i < filterBtns.length; i++) {
+          var btnCat = filterBtns[i].getAttribute("data-category-filter");
+          var pressed = btnCat === activeCategory;
+          filterBtns[i].classList.toggle("active", pressed);
+          filterBtns[i].setAttribute("aria-pressed", pressed ? "true" : "false");
+        }
+      }
+      if (!listEl) {
+        return;
+      }
+      var cards = listEl.querySelectorAll(".puzzle-card");
+      for (var j = 0; j < cards.length; j++) {
+        var card = cards[j];
+        var p = PUZZLES[j];
+        var cardCat = card.getAttribute("data-category") || (p && p.category) || "checkmate-in-1";
+        card.hidden = activeCategory !== "all" && cardCat !== activeCategory;
+      }
     }
 
     function updateCardStates(activeIndex) {
@@ -114,9 +147,12 @@
     function renderTurnState(puzzle, isSolved) {
       var dotClass = puzzle.side === "White" ? "w" : "b";
       if (isSolved) {
+        var winText = puzzle.requireCheckmate
+          ? "Checkmate! " + escapeHtml(puzzle.side) + " wins"
+          : "Solved! Best move found for " + escapeHtml(puzzle.side);
         sideEl.innerHTML =
           '<span class="turn-dot ' + dotClass + '" aria-hidden="true"></span>' +
-          "<span>Checkmate! " + escapeHtml(puzzle.side) + " wins</span>";
+          "<span>" + winText + "</span>";
         sideEl.classList.add("is-solved");
       } else {
         sideEl.innerHTML =
@@ -162,6 +198,16 @@
           explanationEl.textContent = "";
         }
       }
+      if (guideLinkEl) {
+        if (puzzle.guideUrl && puzzle.guideLabel) {
+          guideLinkEl.hidden = false;
+          guideLinkEl.innerHTML =
+            'Related guide: <a href="' + escapeHtml(puzzle.guideUrl) + '">' + escapeHtml(puzzle.guideLabel) + "</a>";
+        } else {
+          guideLinkEl.hidden = true;
+          guideLinkEl.textContent = "";
+        }
+      }
     }
 
     function renderState(state) {
@@ -172,6 +218,9 @@
 
       if (progressEl) {
         progressEl.textContent = "Puzzle " + (idx + 1) + " of " + PUZZLES.length;
+      }
+      if (categoryEl) {
+        categoryEl.textContent = getCategoryLabel(puzzle);
       }
       if (difficultyEl) {
         difficultyEl.textContent = puzzle.difficulty;
@@ -232,6 +281,18 @@
       });
     }
 
+    if (filterEl) {
+      filterEl.addEventListener("click", function (e) {
+        var btn = e.target && typeof e.target.closest === "function"
+          ? e.target.closest("[data-category-filter]")
+          : null;
+        if (!btn) {
+          return;
+        }
+        applyCategoryFilter(btn.getAttribute("data-category-filter"));
+      });
+    }
+
     if (listEl) {
       listEl.addEventListener("click", function (e) {
         var btn = e.target && typeof e.target.closest === "function"
@@ -251,6 +312,7 @@
 
     return {
       selectPuzzle: selectPuzzle,
+      filterCategory: applyCategoryFilter,
       tryMove: function (from, to, promotion) {
         var currentState = engine.getState();
         var puzzle = PUZZLES[currentState.index];
@@ -282,6 +344,7 @@
           index: st.index,
           total: st.total,
           puzzle: puzzle,
+          categoryFilter: activeCategory,
           solved: st.solved,
           wrongAttempt: st.wrongAttempt,
           hintShown: st.hintShown,

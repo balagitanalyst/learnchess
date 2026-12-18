@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Practise beginner checkmate-in-one chess puzzles with interactive legal-move validation, hints and clear explanations at LearnChess.">
+<meta name="description" content="Practise 15 beginner chess puzzles covering checkmate in one, undefended captures, knight forks, escaping check, discoveries and basic defense at LearnChess.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://learnchess.co.in/chess-puzzles">
 <meta property="og:site_name" content="LearnChess">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Beginner Checkmate Chess Puzzles | LearnChess">
-<meta property="og:description" content="Practise beginner checkmate-in-one chess puzzles with interactive legal-move validation, hints and clear explanations at LearnChess.">
+<meta property="og:title" content="Beginner Chess Puzzles | LearnChess">
+<meta property="og:description" content="Practise 15 beginner chess puzzles covering checkmate in one, undefended captures, knight forks, escaping check, discoveries and basic defense at LearnChess.">
 <meta property="og:url" content="https://learnchess.co.in/chess-puzzles">
-<title>Beginner Checkmate Chess Puzzles | LearnChess</title>
+<title>Beginner Chess Puzzles | LearnChess</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
@@ -59,46 +59,19 @@
 <main id="main-content" tabindex="-1">
   <div class="wrap sec">
     <div class="eye">Chess Puzzles</div>
-    <h1>Beginner Checkmate Puzzles</h1>
-    <p class="lead">Practise finding checkmate in one move. Select a puzzle, tap a piece to see its legal moves, and try to find the winning move.</p>
+    <h1>Beginner Chess Puzzles</h1>
+    <p class="lead">Practise 15 tactical puzzles across checkmate in one, undefended pieces, knight forks, escaping check, discovered attacks and basic defense.</p>
     <p class="small" id="puzzle-overall-progress" aria-live="polite"></p>
-
-    <div class="grid g3 puzzle-cards" id="puzzle-list">
-      <div class="card puzzle-card is-active" data-puzzle-index="0">
-        <div class="puzzle-card-meta">
-          <span class="badge">Beginner</span>
-          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
-        </div>
-        <h2>Fool's Mate</h2>
-        <p>Black to move · Checkmate in 1</p>
-        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="0" aria-label="Load Puzzle 1: Fool's Mate" aria-pressed="true">Play Puzzle 1</button>
-      </div>
-      <div class="card puzzle-card" data-puzzle-index="1">
-        <div class="puzzle-card-meta">
-          <span class="badge">Beginner</span>
-          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
-        </div>
-        <h2>Queen and King Checkmate</h2>
-        <p>White to move · Checkmate in 1</p>
-        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="1" aria-label="Load Puzzle 2: Queen and King Checkmate" aria-pressed="false">Play Puzzle 2</button>
-      </div>
-      <div class="card puzzle-card" data-puzzle-index="2">
-        <div class="puzzle-card-meta">
-          <span class="badge">Beginner</span>
-          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
-        </div>
-        <h2>Queen Checkmate</h2>
-        <p>White to move · Checkmate in 1</p>
-        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="2" aria-label="Load Puzzle 3: Queen Checkmate" aria-pressed="false">Play Puzzle 3</button>
-      </div>
-    </div>
 
     <div class="puzzle-layout" id="puzzle-panel">
       <div class="bw" id="pb"></div>
       <div class="card">
         <div class="puzzle-meta">
-          <span class="small" id="puzzle-progress">Puzzle 1 of 3</span>
-          <span class="badge" id="puzzle-difficulty">Beginner</span>
+          <span class="small" id="puzzle-progress">Puzzle 1 of 15</span>
+          <div class="puzzle-badges">
+            <span class="badge" id="puzzle-category">Checkmate in 1</span>
+            <span class="badge" id="puzzle-difficulty">Beginner</span>
+          </div>
         </div>
         <h2 id="puzzle-title">Fool's Mate</h2>
         <p class="turn-pill" id="puzzle-side"><span class="turn-dot b" aria-hidden="true"></span><span>Black to move</span></p>
@@ -107,12 +80,161 @@
         <div class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite" hidden></div>
         <div class="puzzle-box" id="puzzle-hint-box" hidden></div>
         <div class="puzzle-box is-solution" id="puzzle-explanation" hidden></div>
+        <p class="small puzzle-guide-link" id="puzzle-guide-link" hidden></p>
 
         <div class="puzzle-actions">
           <button type="button" class="btn s" id="puzzle-hint" aria-controls="puzzle-hint-box" aria-expanded="false">Hint</button>
           <button type="button" class="btn s" id="puzzle-retry">Retry</button>
           <button type="button" class="btn" id="puzzle-next">Next Puzzle</button>
         </div>
+      </div>
+    </div>
+
+    <div class="puzzle-categories" id="puzzle-categories" role="group" aria-label="Filter puzzles by category">
+      <button type="button" class="btn s active" data-category-filter="all" aria-pressed="true">All (15)</button>
+      <button type="button" class="btn s" data-category-filter="checkmate-in-1" aria-pressed="false">Checkmate in 1 (6)</button>
+      <button type="button" class="btn s" data-category-filter="capture-undefended" aria-pressed="false">Undefended Piece (2)</button>
+      <button type="button" class="btn s" data-category-filter="knight-fork" aria-pressed="false">Knight Forks (2)</button>
+      <button type="button" class="btn s" data-category-filter="escape-check" aria-pressed="false">Escape Check (2)</button>
+      <button type="button" class="btn s" data-category-filter="discovered-attack" aria-pressed="false">Discover a Win (2)</button>
+      <button type="button" class="btn s" data-category-filter="defensive-tactic" aria-pressed="false">Basic Defense (1)</button>
+    </div>
+
+    <div class="grid g3 puzzle-cards" id="puzzle-list">
+      <div class="card puzzle-card is-active" data-puzzle-index="0" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Fool's Mate</h2>
+        <p>Black to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="0" aria-label="Load Puzzle 1: Fool's Mate" aria-pressed="true">Play Puzzle 1</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="1" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Queen and King Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="1" aria-label="Load Puzzle 2: Queen and King Checkmate" aria-pressed="false">Play Puzzle 2</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="2" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Queen Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="2" aria-label="Load Puzzle 3: Queen Checkmate" aria-pressed="false">Play Puzzle 3</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="3" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Back-Rank Rook Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="3" aria-label="Load Puzzle 4: Back-Rank Rook Checkmate" aria-pressed="false">Play Puzzle 4</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="4" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Smothered Knight Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="4" aria-label="Load Puzzle 5: Smothered Knight Checkmate" aria-pressed="false">Play Puzzle 5</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="5" data-category="checkmate-in-1">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Two-Rook Ladder Checkmate</h2>
+        <p>White to move · Checkmate in 1</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="5" aria-label="Load Puzzle 6: Two-Rook Ladder Checkmate" aria-pressed="false">Play Puzzle 6</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="6" data-category="capture-undefended">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Win the Undefended Knight</h2>
+        <p>White to move · Capture Undefended</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="6" aria-label="Load Puzzle 7: Win the Undefended Knight" aria-pressed="false">Play Puzzle 7</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="7" data-category="capture-undefended">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Win the Undefended Bishop</h2>
+        <p>Black to move · Capture Undefended</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="7" aria-label="Load Puzzle 8: Win the Undefended Bishop" aria-pressed="false">Play Puzzle 8</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="8" data-category="knight-fork">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Royal Knight Fork</h2>
+        <p>White to move · Knight Forks</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="8" aria-label="Load Puzzle 9: Royal Knight Fork" aria-pressed="false">Play Puzzle 9</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="9" data-category="knight-fork">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Fork the King and Rook</h2>
+        <p>Black to move · Knight Forks</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="9" aria-label="Load Puzzle 10: Fork the King and Rook" aria-pressed="false">Play Puzzle 10</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="10" data-category="escape-check">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Capture the Checking Piece</h2>
+        <p>White to move · Escape from Check</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="10" aria-label="Load Puzzle 11: Capture the Checking Piece" aria-pressed="false">Play Puzzle 11</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="11" data-category="escape-check">
+        <div class="puzzle-card-meta">
+          <span class="badge">Beginner</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Block the Check Safely</h2>
+        <p>Black to move · Escape from Check</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="11" aria-label="Load Puzzle 12: Block the Check Safely" aria-pressed="false">Play Puzzle 12</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="12" data-category="discovered-attack">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Discovered Double Check</h2>
+        <p>White to move · Discover a Winning Move</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="12" aria-label="Load Puzzle 13: Discovered Double Check" aria-pressed="false">Play Puzzle 13</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="13" data-category="discovered-attack">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Discovered Attack Wins the Queen</h2>
+        <p>Black to move · Discover a Winning Move</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="13" aria-label="Load Puzzle 14: Discovered Attack Wins the Queen" aria-pressed="false">Play Puzzle 14</button>
+      </div>
+      <div class="card puzzle-card" data-puzzle-index="14" data-category="defensive-tactic">
+        <div class="puzzle-card-meta">
+          <span class="badge">Intermediate</span>
+          <span class="badge is-solved" data-puzzle-status hidden>Solved</span>
+        </div>
+        <h2>Block the Mate Threat</h2>
+        <p>White to move · Basic Defense</p>
+        <button type="button" class="btn s puzzle-card-btn" data-select-puzzle="14" aria-label="Load Puzzle 15: Block the Mate Threat" aria-pressed="false">Play Puzzle 15</button>
       </div>
     </div>
     <p class="small" style="margin-top:1rem">Need a quick refresher on check vs. stalemate? Read <a href="check-checkmate-and-stalemate-explained.html">Check, Checkmate and Stalemate Explained</a> or explore <a href="chess-guides.html">Chess Guides</a>.</p>

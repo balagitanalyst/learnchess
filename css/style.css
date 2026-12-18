@@ -1111,6 +1111,38 @@ footer a:hover {
   font-weight: 600;
 }
 
+#puzzle-panel {
+  scroll-margin-top: 76px;
+}
+
+.puzzle-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.puzzle-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+
+.puzzle-categories .active {
+  background: var(--btn);
+  color: var(--btntext);
+  border-color: var(--btn);
+}
+
+.puzzle-guide-link {
+  margin-top: .65rem;
+  margin-bottom: .15rem;
+}
+
+.puzzle-guide-link a {
+  text-decoration: underline;
+}
+
 @media (max-width: 899px) {
   .lesson-layout {
     grid-template-columns: 1fr;
